@@ -1,0 +1,3501 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="vitals">
+<title>Fizyoloji Final Sınavı Hazırlık Merkezi — 11 Ünite &amp; 121 Soru</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* Vitals Palette */
+  --background: #ffffff;
+  --surface-container-low: #f1f7f8;
+  --surface-container: #e3f1f3;
+  --surface-container-high: #d5e9ec;
+
+  --on-surface: #1b2b33;
+  --on-surface-variant: #46585f;
+
+  --outline: #7b9198;
+  --outline-variant: #d5e3e5;
+
+  --primary: #0f7c8a;
+  --on-primary: #ffffff;
+  --primary-container: #e3f1f3;
+  --on-primary-container: #0a5560;
+  --secondary: #1d5e3a;
+  --tertiary: #2e7d4f;
+  --error: #b3261e;
+  --on-error: #ffffff;
+
+  --data-1: #0f7c8a;
+  --data-2: #2e7d4f;
+  --data-3: #b86e00;
+  --data-4: #5c5fb0;
+  --data-context: #b8c7ca;
+
+  /* Shared Semantic & Focus */
+  --positive: #2e7d4f;
+  --warning: #b86e00;
+  --focus: #0f7c8a;
+  --positive-tint: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+  --warning-tint: color-mix(in srgb, var(--warning) 14%, var(--background));
+  --error-tint: color-mix(in srgb, var(--error) 10%, var(--background));
+
+  /* Fonts */
+  --font-headline: 'Figtree', sans-serif;
+  --font-body: 'Atkinson Hyperlegible', sans-serif;
+  --font-label: 'Figtree', sans-serif;
+
+  /* Dashboard Type Scale */
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  /* Shape & Effects */
+  --rounded: 0.625rem;
+  --rounded-lg: 0.875rem;
+  --rounded-full: 9999px;
+  --top-bar: 6px solid var(--primary);
+  --status-bar-width: 4px;
+  --card-border: 1px solid var(--outline-variant);
+  --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.app-shell {
+  border-top: var(--top-bar);
+  min-height: 100vh;
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1280px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Header */
+.hero-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.kicker {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--primary);
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.title {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--display-size);
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.lede {
+  font-size: var(--subhead-size);
+  line-height: 1.55;
+  color: var(--on-surface-variant);
+  max-width: 65ch;
+  margin: var(--space-xs) 0 0 0;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--body-size);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover {
+  background-color: var(--on-primary-container);
+}
+.btn-secondary {
+  background-color: var(--background);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-secondary:hover {
+  background-color: var(--surface-container-low);
+}
+.btn-ghost {
+  background-color: var(--background);
+  color: var(--on-surface-variant);
+  border-color: var(--outline-variant);
+}
+.btn-ghost:hover {
+  background-color: var(--surface-container);
+  color: var(--on-surface);
+}
+.btn-danger-arm {
+  background-color: var(--error);
+  color: var(--on-error);
+  border-color: var(--error);
+}
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* KPI Row */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.status-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+.status-card[data-status="warn"] { border-left-color: var(--warning); }
+.status-card[data-status="alert"] { border-left-color: var(--error); }
+
+.kpi-label {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+}
+.kpi-value {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--headline-size);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  color: var(--on-surface);
+}
+.kpi-caption {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.kpi-caption.ok { color: var(--secondary); font-weight: 700; }
+.kpi-caption.alert { color: var(--error); font-weight: 700; }
+
+/* Primary Mode Tabs */
+.mode-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+  padding-bottom: 0;
+}
+.mode-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.mode-tab:hover {
+  color: var(--on-surface);
+}
+.mode-tab[aria-selected="true"] {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded-full);
+  background: var(--positive-tint);
+  color: var(--secondary);
+}
+.chip[data-status="info"] { background: var(--primary-container); color: var(--on-primary-container); }
+.chip[data-status="warn"] { background: var(--warning-tint); color: var(--on-surface); }
+.chip[data-status="alert"] { background: var(--error-tint); color: var(--error); }
+
+/* Workspace Split Layout */
+.workspace-split {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.unit-sidebar {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.sidebar-heading {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+  padding: var(--space-xs) var(--space-sm);
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.unit-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid transparent;
+  border-radius: var(--rounded);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.unit-nav-btn:hover {
+  background: var(--surface-container-low);
+}
+.unit-nav-btn[aria-current="true"] {
+  background: var(--surface-container);
+  border-color: var(--primary);
+  font-weight: 700;
+  color: var(--on-primary-container);
+}
+.unit-nav-title {
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+.unit-nav-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface-variant);
+  flex-shrink: 0;
+}
+
+/* Unit Summary Card */
+.content-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.panel-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+
+.unit-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  margin-bottom: var(--space-lg);
+}
+
+.section-heading {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--headline-size);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  margin: 0;
+  color: var(--on-surface);
+}
+
+.sub-heading {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  color: var(--on-surface);
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.logic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.callout {
+  background: var(--primary-container);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  color: var(--on-primary-container);
+}
+.callout.ok {
+  background: var(--positive-tint);
+  border-left-color: var(--tertiary);
+  color: var(--on-surface);
+}
+.callout.warn {
+  background: var(--warning-tint);
+  border-left-color: var(--warning);
+  color: var(--on-surface);
+}
+
+.chain-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.chain-item {
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-start;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+}
+.chain-step {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  background: var(--primary);
+  color: var(--on-primary);
+  width: 24px;
+  height: 24px;
+  border-radius: var(--rounded-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Comparison Table */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  margin-top: var(--space-sm);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--background);
+  font-size: 0.9375rem;
+}
+th {
+  background: var(--surface-container-low);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface-variant);
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+}
+td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+  color: var(--on-surface);
+}
+tr:last-child td { border-bottom: none; }
+
+/* Interactive Lab Embedded Widget */
+.lab-box {
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  margin-top: var(--space-lg);
+}
+.lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: end;
+  margin-bottom: var(--space-md);
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 180px;
+  flex: 1;
+}
+.field-label {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--on-surface);
+}
+.input-control, .select-control {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: var(--body-size);
+}
+.select-control {
+  padding-right: var(--space-xl);
+}
+.input-control:focus, .select-control:focus {
+  border-color: var(--primary);
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+/* Filter Bar & Quiz Arena */
+.filter-bar {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: var(--space-md);
+  align-items: end;
+}
+
+.quiz-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.question-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.question-card[data-result="correct"] { border-left-color: var(--tertiary); }
+.question-card[data-result="wrong"] { border-left-color: var(--error); }
+
+.q-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.q-stem {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  line-height: 1.45;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.option-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  text-align: left;
+  cursor: pointer;
+  color: var(--on-surface);
+  font-size: var(--body-size);
+  line-height: 1.45;
+  transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.option-btn:hover:not(:disabled) {
+  background: var(--surface-container-low);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+.option-btn.selected {
+  background: var(--surface-container);
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+.option-btn.correct {
+  background: var(--positive-tint);
+  box-shadow: inset 0 0 0 2px var(--tertiary);
+  color: var(--on-surface);
+}
+.option-btn.wrong {
+  background: var(--error-tint);
+  box-shadow: inset 0 0 0 2px var(--error);
+  color: var(--on-surface);
+}
+
+.option-letter {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--rounded-full);
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.option-btn.selected .option-letter { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.option-btn.correct .option-letter { background: var(--tertiary); color: var(--on-primary); border-color: var(--tertiary); }
+.option-btn.wrong .option-letter { background: var(--error); color: var(--on-error); border-color: var(--error); }
+
+.explanation-box {
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+.explanation-box.ok { border-left-color: var(--tertiary); background: var(--positive-tint); }
+.explanation-box.wrong { border-left-color: var(--error); background: var(--error-tint); }
+
+/* Question Palette */
+.palette-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+  gap: 6px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.pal-dot {
+  height: 36px;
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--background);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  color: var(--on-surface-variant);
+}
+.pal-dot:hover { background: var(--surface-container-low); }
+.pal-dot.current { box-shadow: 0 0 0 2px var(--primary); color: var(--primary); font-weight: 800; }
+.pal-dot.done-ok { background: var(--positive-tint); border-color: var(--tertiary); color: var(--secondary); }
+.pal-dot.done-err { background: var(--error-tint); border-color: var(--error); color: var(--error); }
+.pal-dot.done-pending { background: var(--surface-container); border-color: var(--primary); color: var(--on-primary-container); }
+
+/* Progress Bar */
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--surface-container);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width var(--dur-short) var(--ease-out);
+}
+.progress-fill.ok { background: var(--tertiary); }
+
+.svg-box {
+  width: 100%;
+  min-height: 220px;
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-sm);
+}
+
+.hidden { display: none !important; }
+
+.footer-note {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  border-top: 1px solid var(--outline-variant);
+  padding-top: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+@media (max-width: 900px) {
+  .workspace-split, .quiz-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid { padding: var(--space-md); }
+  .hero-header { align-items: flex-start; }
+  .mode-tab { width: 100%; justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <main class="page-grid">
+    <!-- HEADER -->
+    <header class="hero-header">
+      <div>
+        <p class="kicker">Fizyoloji Final Sınavı Çalışma Alanı · 11 Kaynak Ünitesi</p>
+        <h1 class="title">Fizyoloji Bilgi Mantığı &amp; Final Soru Bankası</h1>
+        <p class="lede">Homeostazdan otonom sinir sistemine kadar 11 ders sunumunun temel mekanizmaları, neden-sonuç zincirleri, karşılaştırma tabloları ve 121 açıklamalı final sorusu.</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary" onclick="startMockExam(20)">
+          <i data-lucide="timer" aria-hidden="true"></i>
+          <span>20 Soruluk Hızlı Deneme</span>
+        </button>
+        <button type="button" class="btn btn-primary" onclick="startMockExam(40)">
+          <i data-lucide="clipboard-check" aria-hidden="true"></i>
+          <span>40 Soruluk Final Simülasyonu</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="btn-reset-progress" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>İlerlemeyi Sıfırla</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI SUMMARY STRIP -->
+    <section class="kpi-grid" aria-label="Çalışma İstatistikleri">
+      <div class="status-card" id="kpi-units-card" data-status="info">
+        <span class="kpi-label">Tamamlanan Ünite</span>
+        <span class="kpi-value" id="kpi-units">0 / 11</span>
+        <span class="kpi-caption" id="kpi-units-cap">Bilgi mantığı özetlerini inceleyin</span>
+      </div>
+      <div class="status-card" data-status="info">
+        <span class="kpi-label">Çözülen Final Sorusu</span>
+        <span class="kpi-value" id="kpi-answered">0 / 121</span>
+        <span class="kpi-caption" id="kpi-answered-cap">Her kaynaktan 11 özgün soru</span>
+      </div>
+      <div class="status-card" id="kpi-acc-card" data-status="info">
+        <span class="kpi-label">Başarı Oranı</span>
+        <span class="kpi-value" id="kpi-accuracy">—</span>
+        <span class="kpi-caption" id="kpi-accuracy-cap">İlk soruyu yanıtladığınızda hesaplanır</span>
+      </div>
+      <div class="status-card" id="kpi-focus-card" data-status="warn">
+        <span class="kpi-label">Öncelikli Tekrar Konusu</span>
+        <span class="kpi-value" id="kpi-weakest" style="font-size: var(--subhead-size);">Henüz belirlenmedi</span>
+        <span class="kpi-caption" id="kpi-weakest-cap">En düşük başarı gösteren ünite burada görünür</span>
+      </div>
+    </section>
+
+    <!-- PRIMARY NAVIGATION TABS -->
+    <nav class="mode-nav" aria-label="Ana Bölümler">
+      <button type="button" class="mode-tab" id="tab-logic" aria-selected="true" onclick="switchMainView('logic')">
+        <i data-lucide="book-open-check" aria-hidden="true"></i>
+        <span>1. Konu Özetleri ("Bilgi Mantığı")</span>
+      </button>
+      <button type="button" class="mode-tab" id="tab-quiz" aria-selected="false" onclick="switchMainView('quiz')">
+        <i data-lucide="help-circle" aria-hidden="true"></i>
+        <span>2. Final Soru Bankası &amp; Test (121 Soru)</span>
+      </button>
+    </nav>
+
+    <!-- VIEW 1: KONU ÖZETLERİ ("BİLGİ MANTIĞI") -->
+    <section id="view-logic" class="workspace-split" aria-label="Konu Özetleri">
+      <aside class="unit-sidebar" aria-label="Ünite Listesi">
+        <p class="sidebar-heading">11 Ders Kaynağı</p>
+        <div id="unit-nav-list"></div>
+      </aside>
+      <div class="content-panel" id="unit-detail-container"></div>
+    </section>
+
+    <!-- VIEW 2: FINAL SORU BANKASI & TEST -->
+    <section id="view-quiz" class="hidden" aria-label="Final Sınavı Soru Bankası">
+      <div class="filter-bar">
+        <div class="field-group">
+          <label class="field-label" for="filter-unit">Ünite / Kaynak Filtresi</label>
+          <select id="filter-unit" class="select-control" onchange="applyQuizFilters()">
+            <option value="all">Tüm Üniteler (121 Soru)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="filter-type">Soru Tipi</label>
+          <select id="filter-type" class="select-control" onchange="applyQuizFilters()">
+            <option value="all">Tüm Soru Tipleri</option>
+            <option value="Mekanizma">Mekanizma Yorumlama</option>
+            <option value="Neden-Sonuç">Neden-Sonuç İlişkisi</option>
+            <option value="Klinik Senaryo">Klinik / Fizyolojik Senaryo</option>
+            <option value="Karşılaştırma">Karşılaştırma &amp; Ayırıcı Özellik</option>
+            <option value="Kavram Analizi">Kavram Analizi &amp; Hesaplama</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="filter-status">Çözüm Durumu</label>
+          <select id="filter-status" class="select-control" onchange="applyQuizFilters()">
+            <option value="all">Tümü</option>
+            <option value="unanswered">Henüz Çözülmemişler</option>
+            <option value="wrong">Yanlış Yapılanlar</option>
+            <option value="flagged">Tekrar İçin İşaretlenenler</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="quiz-mode-select">Çalışma Biçimi</label>
+          <select id="quiz-mode-select" class="select-control" onchange="changeQuizMode(this.value)">
+            <option value="study">Çalışma Modu (Anında Açıklamalı)</option>
+            <option value="exam">Sınav Modu (Sonuçta Açıklamalı)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Active Exam Banner (shown during mock exam) -->
+      <div id="mock-exam-banner" class="callout hidden" style="margin-top: var(--space-md); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+        <div>
+          <strong id="mock-banner-title">Deneme Sınavı Aktif</strong>
+          <div id="mock-banner-sub" style="font-size: var(--label-size);">Tüm soruları işaretledikten sonra sınavı sonlandırarak ünite bazlı analizinizi görebilirsiniz.</div>
+        </div>
+        <div style="display: flex; gap: var(--space-sm); align-items: center;">
+          <span class="chip" data-status="info" id="exam-timer-chip">00:00</span>
+          <button type="button" class="btn btn-primary" id="btn-finish-exam" onclick="finishMockExam()">Sınavı Bitir ve Değerlendir</button>
+          <button type="button" class="btn btn-ghost" onclick="exitMockExam()">Bankaya Dön</button>
+        </div>
+      </div>
+
+      <!-- Mock Exam Result Summary -->
+      <div id="mock-result-panel" class="panel-card hidden" style="margin-top: var(--space-md);"></div>
+
+      <div class="quiz-layout" style="margin-top: var(--space-lg);">
+        <div id="question-stage"></div>
+        <aside class="palette-card" aria-label="Soru Paleti">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="sidebar-heading" style="margin: 0; padding: 0;">Soru Gezgini</span>
+            <span class="chip" data-status="info" id="palette-count">0 / 0</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="palette-progress-fill" style="width: 0%;"></div>
+          </div>
+          <div class="palette-grid" id="palette-grid"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); font-size: var(--label-size); color: var(--on-surface-variant);">
+            <span class="chip">Yeşil: Doğru</span>
+            <span class="chip" data-status="alert">Kırmızı: Yanlış</span>
+            <span class="chip" data-status="info">Mavi: Seçili</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      Kaynak Kapsamı: FİZYOLOJİ.pdf, HÜCRE.pptx, 3. HAFTA.pptx, KAS-1.pptx, kas-2.pptx, Kanın Görevleri Fiziksel ve Kimyasal Özellikleri.pptx, KALP .pptx, KALP 2.pptx, DUYU-1.pptx, DUYU-2.pptx ve OSS UYKU.pptx sunumları temel alınarak hazırlanmıştır. İlerlemeniz oturumlar arası otomatik saklanır.
+    </footer>
+  </main>
+</div>
+
+<api-shim></api-shim>
+<script>
+// ==================== 1. 11 DERS ÜNİTESİ VE BİLGİ MANTIĞI ====================
+const UNITS = [
+  {
+    id: `u1`,
+    code: `01`,
+    source: `FİZYOLOJİ.pdf`,
+    title: `Homeostaz ve İç Ortam Fizyolojisi`,
+    coreLogic: `Vücudumuzdaki milyarlarca hücre, doğrudan dış dünyayla değil; hücre dışı sıvıdan oluşan "iç ortam" (milieu intérieur) ile temas halindedir. Hücrelerin yaşaması, büyümesi ve özelleşmiş işlevlerini sürdürmesi; bu iç ortamdaki oksijen, glikoz, iyonlar, amino asitler, yağlar, pH ve sıcaklığın dar fizyolojik sınırlar içinde sabit tutulmasına bağlıdır. Tüm organ sistemleri (solunum, dolaşım, sindirim, boşaltım, sinir ve endokrin) tek bir ortak amaç için çalışır: iç ortamın kararlılığını (homeostazı) korumak.`,
+    mechanisms: [
+      `Algılama (Reseptör): İç ortamdaki bir değişken (kan basıncı, kan şekeri, vücut ısısı, PaCO₂) referans değerin dışına çıktığında özelleşmiş sensörler sapmayı algılar.`,
+      `Değerlendirme (Kontrol Merkezi): Afferent sinyaller merkezî sinir sistemine veya endokrin bezlere iletilir; güncel değer "ayar noktası" (set point) ile karşılaştırılır.`,
+      `Düzeltme (Efektör & Negatif Geri Bildirim): Çoğu homeostatik mekanizma negatif feedback ile çalışır; yani yanıt, başlangıçtaki sapmayı tersine çevirerek değişkeni normale döndürür (örn. yükselen CO₂'nin solunumu hızlandırıp CO₂'yi düşürmesi).`,
+      `Pozitif Geri Bildirim İstisnası: Bazı döngüler başlangıç uyaranını daha da büyütür (doğumda oksitosin-uterus kasılması, kan pıhtılaşma kaskadı, aksiyon potansiyelinde Na⁺ girişi). Kontrolsüz kaldığında kısır döngüye (vicious cycle) dönüşebilir.`
+    ],
+    tableHeaders: [`Homeostatik Sistem`, `Temel Düzenlenen Değişken`, `Başlıca Görevli Organlar`, `Sapma Durumundaki Yanıt`],
+    tableRows: [
+      [`Solunum Gazları`, `PaO₂ ve PaCO₂`, `Akciğerler, kemoreseptörler, solunum merkezi`, `CO₂ artınca ventilasyon artar`],
+      [`Besin & Metabolitler`, `Kan glikozu, amino asit, yağlar`, `Sindirim sistemi, karaciğer, pankreas`, `İnsülin/glukagon ile dengeleme`],
+      [`Asit-Baz Dengesi`, `Arteriyel pH (7.35–7.45)`, `Akciğerler (CO₂) ve böbrekler (HCO₃⁻/H⁺)`, `Tamponlama ve H⁺/CO₂ atılımı`],
+      [`Sıvı Hacmi & Kan Basıncı`, `ECF hacmi, arteriyel basınç`, `Kalp, damarlar, böbrekler, baroreseptörler`, `Kalp hızı, vazokonstriksiyon, su tutulumu`],
+      [`Termoregülasyon`, `Çekirdek vücut sıcaklığı (~37 °C)`, `Hipotalamus, deri damarları, ter bezleri, kaslar`, `Terleme/vazodilatasyon veya titreme`]
+    ],
+    examTrap: `Sınav Tuzağı: "Homeostaz statik (donmuş) bir sabitlik değildir; dinamik bir dengedir." Ayrıca pozitif geri bildirim her zaman zararlı değildir — aksiyon potansiyeli, LH piki (ovülasyon), pıhtılaşma ve doğum fizyolojik pozitif geri bildirim örnekleridir.`,
+    labType: `feedback`
+  },
+  {
+    id: `u2`,
+    code: `02`,
+    source: `HÜCRE.pptx`,
+    title: `Hücre Zarı, Organeller ve Taşıma Olayları`,
+    coreLogic: `Hücre zarı (plazma membranı), seçici geçirgen bir lipit çift tabakadır. Hidrofobik (yağda çözünen) moleküller ve gazlar (O₂, CO₂) zardan doğrudan geçerken; iyonlar ve suda çözünen büyük moleküller (glikoz, amino asit) kanal veya taşıyıcı proteinlere ihtiyaç duyar. Taşımayı belirleyen temel ayrım "ATP gereksinimi ve gradyan yönüdür": yokuş aşağı (yüksekten düşüğe) hareket pasiftir ve ATP harcamaz; yokuş yukarı (düşükten yükseğe) hareket aktiftir ve doğrudan veya dolaylı enerji gerektirir.`,
+    mechanisms: [
+      `Pasif Taşıma — Difüzyon: Moleküllerin kinetik enerjileriyle yüksek konsantrasyondan düşük konsantrasyona net hareketidir. Basit difüzyon lipit tabakadan veya açık kanallardan geçer; kolaylaştırılmış difüzyon doygunluk (Vmax) gösteren taşıyıcı protein gerektirir (örn. GLUT ile glikoz alımı).`,
+      `Pasif Taşıma — Ozmoz & Filtrasyon: Ozmoz, suyun seçici geçirgen zardan çözünen (ozmol) yoğunluğunun az olduğu taraftan çok olduğu tarafa (yani su yoğunluğunun çok olduğu taraftan az olduğu tarafa) net difüzyonudur. Filtrasyon ise hidrostatik basınç farkıyla sıvının zardan itilmesidir (örn. kapiller duvar ve glomerül).`,
+      `Primer Aktif Taşıma: Taşıyıcı protein doğrudan ATP hidroliz eder. En kritik örnek Na⁺/K⁺-ATPaz pompasıdır: her ATP harcamasında 3 Na⁺ dışarı, 2 K⁺ içeri pompalar; böylece iyon gradyanını korur ve ozmotik şişmeyi önler.`,
+      `Sekonder Aktif Taşıma: Doğrudan ATP harcamaz; Na⁺/K⁺ pompasının oluşturduğu Na⁺ derişim farkının enerjisini kullanır. Simport (kotransport, örn. SGLT ile Na⁺-glikoz birlikte içeri) veya antiport (karşıt taşıma, örn. Na⁺/Ca²⁺ değiştiricisi) şeklinde işler.`,
+      `Sitoplazma ve Organeller: Sitozol berrak sıvı kısımdır (çözünmüş protein, elektrolit, glikoz, az miktarda lipit içerir). Mitokondri ATP üretir, granüllü ER protein sentezler, Golgi paketler, lizozom hidrolitik enzimlerle sindirim yapar.`
+    ],
+    tableHeaders: [`Taşıma Mekanizması`, `Enerji (ATP) İhtiyacı`, `Gradyan Yönü`, `Taşıyıcı Protein & Doygunluk`],
+    tableRows: [
+      [`Basit Difüzyon`, `Yok (Pasif)`, `Yüksek → Düşük`, `Gerekmez (lipit veya kanal); doygunluk yok`],
+      [`Kolaylaştırılmış Difüzyon`, `Yok (Pasif)`, `Yüksek → Düşük`, `Taşıyıcı protein gerekir; Vmax doygunluğu vardır`],
+      [`Ozmoz (Su Geçişi)`, `Yok (Pasif)`, `Düşük ozmol → Yüksek ozmol`, `Akuaporinler hızlandırır`],
+      [`Primer Aktif Taşıma`, `Doğrudan ATP hidrolizi`, `Düşük → Yüksek`, `Pompa (ATPaz); örn. 3 Na⁺ dışarı / 2 K⁺ içeri`],
+      [`Sekonder Aktif Taşıma`, `Dolaylı (Na⁺ gradyanı)`, `Bir iyon aşağı, diğeri yukarı`, `Kotransport / değiştirici (SGLT, Na⁺/Ca²⁺)`]
+    ],
+    examTrap: `Sınav Tuzağı: Na⁺/K⁺-ATPaz pompası inhibe edilirse (örn. ouabain veya ATP yokluğu/hipoksi), yalnızca Na⁺ ve K⁺ gradyanı bozulmaz; buna bağlı sekonder aktif taşıma da durur ve hücre içine su girişiyle hücre şişer.`
+  },
+  {
+    id: `u3`,
+    code: `03`,
+    source: `3. HAFTA.pptx`,
+    title: `Nöron Fizyolojisi, Zar Potansiyelleri ve Sinaps`,
+    coreLogic: `Bir nöronun dinlenim halinde -70 mV'luk negatif iç potansiyele sahip olmasının (polarizasyon) iki ana nedeni vardır: (1) Zarın K⁺'ya olan sızıntı geçirgenliğinin Na⁺'ya göre çok daha yüksek olması ve (2) Na⁺/K⁺-ATPaz pompasının gradyanı sürekli yenilemesi. Uyaran geldiğinde iyon kanallarının açılıp kapanmasıyla zar potansiyeli hızla değişir; eşik değere ulaşıldığında "ya hep ya hiç" yasasına uyan aksiyon potansiyeli doğar ve sinaps bölgesinde elektriksel sinyal kimyasal sinyale dönüşür.`,
+    mechanisms: [
+      `İstirahat Membran Potansiyeli (RMP): Nernst denklemi tek bir iyonun denge potansiyelini (E_K ≈ -90 mV, E_Na ≈ +60 mV), Goldman-Hodgkin-Katz (GHK) denklemi ise birden fazla iyonun (K⁺, Na⁺, Cl⁻) konsantrasyon ve geçirgenlik ağırlıklı katkısını hesaplar. Dinlenimde P_K baskın olduğu için zar -70 mV'ta kalır.`,
+      `Dereceli Potansiyeller vs Aksiyon Potansiyeli: Dendrit/somada oluşan dereceli potansiyeller uyaran şiddetiyle orantılıdır ve mesafeyle zayıflar. Akson tepeciğinde eşik değere (~ -55 mV) ulaşılırsa voltaj kapılı Na⁺ kanalları hızla açılır (depolarizasyon), ardından inaktive olur ve voltaj kapılı K⁺ kanalları açılarak repolarizasyon ve geçici hiperpolarizasyon gelişir.`,
+      `Refrakter Periyotlar: Mutlak refrakter periyotta Na⁺ kanalları inaktif olduğundan hiçbir uyaran yeni AP oluşturamaz (tek yönlü iletimi sağlar ve frekansı sınırlar). Rölatif refrakter periyotta ise yalnızca normalden güçlü uyaran AP başlatabilir.`,
+      `Sinaptik İletim Zinciri: Aksiyon potansiyeli akson terminaline ulaştığında voltaj kapılı Ca²⁺ kanalları açılır → hücre içi Ca²⁺ artar → sinaptik veziküller ekzositozla nörotransmitteri 20–40 nm'lik sinaptik yarığa salar → postsinaptik zardaki ligand kapılı reseptörler açılır (EPSP veya IPSP). Vezikül yalnızca presinaptikte, reseptör yalnızca postsinaptikte olduğu için iletim tek yönlüdür.`
+    ],
+    tableHeaders: [`Evre / Kavram`, `Açık / Kapalı Kanallar`, `İyon Hareketi & Zar Yükü`, `Fizyolojik Anlamı`],
+    tableRows: [
+      [`Dinlenim (-70 mV)`, `Voltaj kapılı Na⁺/K⁺ kapalı; sızıntı kanalları açık`, `K⁺ dışa sızma eğiliminde (iç -, dış +)`, `Polarize durum; uyarılmaya hazır`],
+      [`Depolarizasyon`, `Voltaj kapılı Na⁺ aktivasyon kapıları hızla açılır`, `Hücre içine hızlı Na⁺ akışı (-70 → +30 mV)`, `Pozitif geri bildirim döngüsü`],
+      [`Repolarizasyon`, `Na⁺ inaktivasyon kapısı kapanır; K⁺ kapıları açılır`, `Hücre dışına K⁺ çıkışı (+30 → -70 mV)`, `Zarı dinlenime döndürür`],
+      [`Hiperpolarizasyon`, `K⁺ kanalları yavaş kapanır`, `Fazla K⁺ çıkışı (-70 → -85 mV)`, `Rölatif refrakter dönem oluşturur`]
+    ],
+    examTrap: `Sınav Tuzağı: Ekstrasellüler K⁺ artarsa (hiperkalemi), K⁺'nın dışarı çıkış gradyanı azalır; istirahat potansiyeli -70 mV'tan -55 mV'a doğru depolarize olur. Başlangıçta uyarılabilirlik artsa da sürekli depolarizasyon Na⁺ kanallarını inaktive ederek felce yol açabilir.`,
+    labType: `action_potential`
+  },
+  {
+    id: `u4`,
+    code: `04`,
+    source: `KAS-1.pptx`,
+    title: `İskelet Kası, Eksitasyon-Kontraksiyon ve Motor Ünite`,
+    coreLogic: `İskelet kası istemli, çizgili ve somatik motor nöron bağımlıdır; aksiyon potansiyeli olmadan kasılamaz. Elektriksel sinyali mekanik kasılmaya dönüştüren köprü Ca²⁺ iyonudur: T-tübül depolarizasyonu sarkoplazmik retikulumdan (SR) Ca²⁺ salar, Ca²⁺ troponin-C'ye bağlanarak tropomiyozini aktin üzerindeki bağlanma bölgelerinden çeker ve çapraz köprü döngüsü başlar.`,
+    mechanisms: [
+      `Nöromüsküler Kavşak: Motor nöron ucundan Ca²⁺ bağımlı olarak Asetilkolin (ACh) salınır → motor son plaktaki nikotinik ACh reseptörlerine bağlanır → Na⁺ girişiyle Son Plak Potansiyeli (EPP) oluşur → kas lifinde aksiyon potansiyeli doğar. Asetilkolinesteraz enzimi ACh'yi yıkarak kasılmayı sonlandırır.`,
+      `Eksitasyon-Kontraksiyon Eşleşmesi: AP, T-tübüller boyunca ilerler ve voltaj duyarlı DHP reseptörünün şeklini değiştirir; DHP mekanik olarak SR üzerindeki riyanodin (RyR1) kanalını açar → SR'den sitoplazmaya Ca²⁺ boşalır.`,
+      `Kayan Filamentler ve ATP'nin 3 Rolü: (1) ATP miyozin başına bağlanınca miyozin aktinden ayrılır (ölüm sertliği / rigor mortis ATP yokluğunda ayrılmamadır), (2) ATP hidrolizi miyozin başını yüksek enerjili dik konuma kurar, (3) Gevşeme sırasında SERCA pompası ATP harcayarak Ca²⁺'yı SR'ye geri pompalar.`,
+      `Kuvvet Derecelenmesi: Tek bir lifte "ya hep ya hiç" geçerliyken, tüm kasın kuvveti iki mekanizmayla derecelenir: (1) Etkinleştirilen motor ünite sayısının artırılması (motor ünite = 1 motor nöron + onun uyardığı tüm kas lifleri) ve (2) Uyarı frekansının artırılması (sumasyon → tam tetani).`
+    ],
+    tableHeaders: [`Sarkomer Bölgesi / Yapı`, `İçeriği`, `Kasılma Sırasındaki Değişim`, `Özellik`],
+    tableRows: [
+      [`Z Çizgileri`, `Aktin filamentlerinin tutunma noktası`, `Birbirine yaklaşır`, `Sarkomer boyu kısalır`],
+      [`A Bandı`, `Miyozin boyu + örtüşen aktin`, `Uzunluğu DEĞİŞMEZ`, `Anizotropik (koyu) bant`],
+      [`I Bandı`, `Yalnızca ince (aktin) filamentler`, `Daralır`, `İzotropik (açık) bant`],
+      [`H Bölgesi`, `Sadece kalın (miyozin) filamentler`, `Daralır veya kaybolur`, `Ortada M çizgisi bulunur`]
+    ],
+    examTrap: `Sınav Tuzağı: Kasılma sırasında kalın (miyozin) ve ince (aktin) filamentlerin kendi boyları KISALMAZ, yalnızca birbiri üzerinde kayarlar; bu yüzden A bandının boyu sabit kalır, I ve H bantları daralır.`
+  },
+  {
+    id: `u5`,
+    code: `05`,
+    source: `kas-2.pptx`,
+    title: `Düz Kas ve Kalp Kası Fizyolojisi`,
+    coreLogic: `İskelet kasında Ca²⁺ aktin üzerindeki troponine bağlanarak kasılmayı başlatırken; düz kasta TROPNİN YOKTUR ve düzenleme miyozin üzerinden yapılır. Ca²⁺ hem hücre dışından hem SR'den gelir, kalmoduline bağlanır ve Miyozin Hafif Zincir Kinazı (MLCK) aktive ederek miyozini fosforiller. Ayrıca düz kas "kilitlenme (latch)" mekanizması sayesinde çok az ATP harcayarak saatlerce tonik kasılmayı sürdürebilir.`,
+    mechanisms: [
+      `Düz Kasta Kasılma Kaskadı: Hücre içi Ca²⁺ artışı → Ca²⁺-Kalmodulin kompleksi oluşumu → MLCK aktivasyonu → Miyozin hafif zincirinin fosforilasyonu → Miyozin ATPaz aktivasyonu ve aktinle çapraz köprü kurulması.`,
+      `Düz Kasta Gevşeme ve Latch Mekanizması: Ca²⁺ düşünce Miyozin Hafif Zincir Fosfataz (MLCP) miyozini defosforile eder ve gevşeme olur. Ancak fosfat uzaklaştırıldığında miyozin başı aktinden yavaş ayrılırsa "kilitlenme (latch) durumu" gelişir: damar ve sfinkter düz kasları minimal enerjiyle yüksek tonusu korur.`,
+      `Tek Birimli (Visseral) vs Çok Birimli Düz Kas: Tek birimli düz kasta hücreler gap junction (oluklu bağlantı) ile bağlıdır, pacemaker potansiyelleri vardır ve tek bir ünite gibi kasılır (bağırsak, uterus). Çok birimli düz kasta her lif bağımsız sinir uyarısı alır ve hassas kontrol sağlar (iris, büyük arterler).`,
+      `Kalp Kası Özelliği: Çizgilidir (troponin içerir) ancak istemsizdir. İnterkale disklerdeki desmozomlar mekanik tutunmayı, gap junction'lar elektriksel sinsityumu sağlar. Uzun plato fazı (L-tipi Ca²⁺ girişi) uzun mutlak refrakter periyot yaratarak kalp kasının TETANİZE OLMASINI (kilitlenmesini) engeller.`
+    ],
+    tableHeaders: [`Özellik`, `İskelet Kası`, `Kalp Kası`, `Düz Kas`],
+    tableRows: [
+      [`Sarkomer & T-Tübül`, `Var (Z çizgisi; iyi gelişmiş T-tübül)`, `Var (interkale diskli; geniş T-tübül)`, `Yok (yoğun cisimcikler ve kaveolalar)`],
+      [`Ca²⁺ Bağlayan Protein`, `Troponin-C`, `Troponin-C`, `Kalmodulin (Troponin YOKTUR)`],
+      [`Başlıca Ca²⁺ Kaynağı`, `Tamamen SR`, `SR + Hücre dışı (L-tipi Ca²⁺)`, `Hücre dışı + SR`],
+      [`Gap Junction & Tetani`, `Yok; tetanize olabilir`, `Var (sinsityum); tetanize OLAMAZ`, `Tek birimlide var; yavaş/tonik`]
+    ],
+    examTrap: `Sınav Tuzağı: Kalp kasının tetanize olmamasının nedeni uzun süren aksiyon potansiyeli plato fazı (L-tipi Ca²⁺ kanalları) ve buna bağlı uzun mutlak refrakter periyottur. Düz kasta ise düzenleyici basamak "MLCK tarafından miyozin fosforilasyonudur".`
+  },
+  {
+    id: `u6`,
+    code: `06`,
+    source: `Kanın Görevleri, Fiziksel ve Kimyasal Özellikleri.pptx`,
+    title: `Kan Fizyolojisi, Plazma, Demir ve Kan Grupları`,
+    coreLogic: `Kan; taşıma (O₂, CO₂, besin, hormon, ısı), düzenleme (pH, sıvı-elektrolit dengesi) ve koruma (bağışıklık, hemostaz) görevlerini yürüten özel bir bağ dokusudur. Toplam hacmin yaklaşık %55'ini plazma, %45'ini ise şekilli elemanlar (hematokrit — başlıca eritrositler) oluşturur. Plazmadaki proteinlerin yarattığı kolloid ozmotik (onkotik) basınç, sıvıyı damar içinde tutar; ABO kan grubu uyuşmazlığı ise eritrosit zarındaki antijenlere karşı plazmada doğal olarak bulunan antikorların aglütinasyon ve hemoliz yapmasından kaynaklanır.`,
+    mechanisms: [
+      `Plazma Proteinleri: Albümin (~%60) kapillerlerde onkotik basıncı sağlar (azalırsa ödem gelişir); globulinler immün savunma ve taşımada (örn. demiri taşıyan transferrin) görev alır; fibrinojen pıhtılaşmada fibrine dönüşür (pıhtılaşma faktörleri çıkarılmış plazmaya "serum" denir).`,
+      `Eritrosit ve Demir Döngüsü: Eritrositler çekirdeksiz, bikonkav disk şeklindedir; yaşam süresi ~120 gündür. Hipokside böbrekten salgılanan Eritropoietin (EPO) kemik iliğini uyarır. Yıkılan eritrositlerden açığa çıkan demirin büyük bölümü geri kazanılır; kanda transferrin ile taşınır, ferritin/hemosiderin olarak depolanır.`,
+      `ABO Sistemi Mantığı: Kişinin eritrosit yüzeyinde HANGİ antijen YOKSA, plazmasında ona karşı doğal antikor (IgM) bulunur. A grubunda A antijeni + anti-B; B grubunda B antijeni + anti-A; AB grubunda A ve B antijeni + antikor YOK; O grubunda antijen YOK + anti-A ve anti-B vardır.`,
+      `Rh Sistemi Farkı: Anti-D (Rh) antikorları doğal olarak bulunmaz; yalnızca Rh(-) birey Rh(+) kanla veya gebelikte Rh(+) fetüs kanıyla karşılaştığında üretilir (IgG yapısında olduğu için plasentayı geçebilir).`
+    ],
+    tableHeaders: [`Kan Grubu`, `Eritrosit Antijeni`, `Plazma Doğal Antikoru`, `Verici / Alıcı Mantığı (Tam Kan & Eritrosit)`],
+    tableRows: [
+      [`A`, `A antijeni`, `Anti-B`, `A ve O grubundan eritrosit alabilir`],
+      [`B`, `B antijeni`, `Anti-A`, `B ve O grubundan eritrosit alabilir`],
+      [`AB`, `A ve B antijeni`, `Yok`, `Genel eritrosit alıcısı (A, B, AB, O)`],
+      [`O`, `Antijen yok`, `Anti-A ve Anti-B`, `Genel eritrosit vericisi; yalnızca O'dan alır`]
+    ],
+    examTrap: `Sınav Tuzağı: Transfüzyonda alıcının plazmasındaki antikorların, vericinin eritrositlerindeki antijenlere saldırması esas tehlikedir! Ayrıca plazma naklinde durum tersine döner: AB plazması antikor içermediği için genel plazma vericisidir.`,
+    labType: `blood_group`
+  },
+  {
+    id: `u7`,
+    code: `07`,
+    source: `KALP .pptx`,
+    title: `Kalp Anatomisi, Koroner Dolaşım ve İleti Sistemi`,
+    coreLogic: `Kalp, tek yönlü kapaklarla donatılmış çift pompadır: sağ kalp düşük basınçlı pulmoner dolaşımı (küçük dolaşım), sol kalp yüksek basınçlı sistemik dolaşımı (büyük dolaşım) besler. Sol ventrikül yüksek basınca karşı pompaladığı için duvarı sağ ventrikülden yaklaşık 3 kat kalındır. Elektriksel uyarı ise kalbin her yerinden aynı anda değil; en hızlı spontan depolarize olan SA düğümden başlayıp sıkı bir hiyerarşik sırayla yayılır.`,
+    mechanisms: [
+      `Kapaklar ve Tek Yönlü Akım: Atriyoventriküler (AV) kapaklar (sağda triküspit, solda mitral/biküspit) ventrikülden atriyuma geri kaçışı engeller ve korda tendinea + papiller kaslarla desteklenir. Semilunar kapaklar (pulmoner ve aort) ise büyük arterlerden ventriküllere geri dönüşü önler.`,
+      `Koroner Perfüzyon Mantığı: Sol ve sağ koroner arterler çıkan aortun hemen başlangıcından (aort sinüslerinden) çıkar. Sol ventrikül miyokardı sistol sırasında çok yüksek basınçla kasıldığından damarlarını sıkıştırır; bu nedenle sol ventrikülün koroner kanlanması ağırlıklı olarak DİYASTOLDE gerçekleşir.`,
+      `İleti Sistemi Sırası: (1) SA Düğüm (70–80/dk doğal pacemaker) → (2) İnternodal yollar ile atriyumların kasılması → (3) AV Düğüm (~0.1 sn fizyolojik gecikme: ventriküller kasılmadan önce atriyumların kanı tamamen boşaltmasını sağlar!) → (4) His Demeti (atriyum ve ventrikül arasındaki tek elektriksel köprü) → (5) Sağ/Sol demet dalları → (6) Purkinje lifleri (en hızlı ileti: ventrikülün apeksten tabana eşzamanlı kasılması).`
+    ],
+    tableHeaders: [`İleti Yapısı`, `Doğal Pacemaker Hızı`, `İleti Hızı`, `Kritik Fizyolojik Görevi`],
+    tableRows: [
+      [`SA Düğüm`, `60–100 / dk`, `Yavaş`, `Normal kalbin birincil uyarı başlatıcısı`],
+      [`AV Düğüm`, `40–60 / dk`, `En yavaş (gecikme)`, `Atriyal doluşun tamamlanması için zaman tanır`],
+      [`His Demeti & Dallar`, `~30–40 / dk`, `Hızlı`, `Fibröz halkadan ventriküllere ileti köprüsü`],
+      [`Purkinje Lifleri`, `20–40 / dk`, `En hızlı (~4 m/sn)`, `Ventrikül miyokardını eşzamanlı uyarır`]
+    ],
+    examTrap: `Sınav Tuzağı: Taşikardi durumunda (kalp hızı çok yükseldiğinde) en çok kısalan faz DİYASTOLdür. Sol ventrikül koroner perfüzyonu diyastolde gerçekleştiği için aşırı taşikardi miyokard iskemisini tetikleyebilir.`
+  },
+  {
+    id: `u8`,
+    code: `08`,
+    source: `KALP 2.pptx`,
+    title: `Kardiyak Siklus, Kalp Debisi ve Kan Basıncı`,
+    coreLogic: `Kanda akım daima yüksek basınçtan düşük basınca doğrudur ve kalp kapakları aktif olarak değil, iki tarafındaki basınç farkıyla pasif olarak açılıp kapanır. Arteriyel kan basıncı ise tek bir organa değil üç mekanik etkenin ortak çalışmasına bağlıdır: sol ventrikülün pompalama gücü (kalp debisi), arter duvarlarının elastikiyeti (Windkessel etkisi) ve periferik damar direnci (TPR).`,
+    mechanisms: [
+      `Kardiyak Siklusun 5 Temel Aşaması: (1) Atriyal sistol (ventrikül doluşunun son %20'sini tamamlar), (2) İzovolumetrik kasılma (ventrikül basıncı atriyumu geçer → AV kapaklar kapanır → S1 sesi; tüm kapaklar kapalı, hacim sabit), (3) Ejeksiyon (ventrikül basıncı aortu/pulmoneri geçer → semilunar kapaklar açılır), (4) İzovolumetrik gevşeme (semilunar kapaklar kapanır → S2 sesi; hacim sabit), (5) Hızlı ve yavaş ventrikül doluşu.`,
+      `Kalp Debisi (CO = HR × SV): Atım hacmini (SV) üç etken belirler: Ön yük (Preload / diyastol sonu hacmi — Frank-Starling yasasına göre artan venöz dönüş lifleri gererek kasılma gücünü artırır), Kontraktilite (sempatik uyarı ve Ca²⁺ artırır) ve Art yük (Afterload — ventrikülün aşması gereken aort basıncı; artarsa SV düşer).`,
+      `Kan Basıncı Kontrolü: Ortalama Arter Basıncı = CO × TPR. Kısa vadeli düzenlemede karotis sinüs ve aort arkındaki baroreseptörler ani basınç yükselmesini algılayıp vazomotor merkezi inhibe eder ve vagus (parasempatik) ile kalp hızını düşürür.`
+    ],
+    tableHeaders: [`Kardiyak Siklus Fazı`, `AV Kapaklar`, `Semilunar Kapaklar`, `Ventrikül Hacmi & Olay`],
+    tableRows: [
+      [`Atriyal Sistol`, `Açık`, `Kapalı`, `Artar (son %20 aktif doluş); EKG P dalgası sonrası`],
+      [`İzovolumetrik Kasılma`, `Kapanır (S1)`, `Kapalı`, `SABİT (EDV); basınç hızla yükselir`],
+      [`Ventriküler Ejeksiyon`, `Kapalı`, `Açık`, `Azalır (~70 mL atım hacmi pompalanır)`],
+      [`İzovolumetrik Gevşeme`, `Kapalı`, `Kapanır (S2)`, `SABİT (ESV); basınç hızla düşer`],
+      [`Pasif Ventriküler Doluş`, `Açılır`, `Kapalı`, `Artar (doluşun %80'i pasif olarak gerçekleşir)`]
+    ],
+    examTrap: `Sınav Tuzağı: Aort darlığı (stenoz) veya ağır hipertansiyon geliştiğinde sol ventrikülün karşısındaki "art yük (afterload)" yükselir; bu durum izovolumetrik kasılma süresini uzatır, ejeksiyon fraksiyonunu düşürür ve zamanla sol ventrikül hipertrofisine yol açar.`,
+    labType: `cardiac_output`
+  },
+  {
+    id: `u9`,
+    code: `09`,
+    source: `DUYU-1.pptx`,
+    title: `Duyu Fizyolojisi, Reseptörler ve Somatosensoriyel Yollar`,
+    coreLogic: `Duysal sistemin birinci görevi transdüksiyondur: fiziksel veya kimyasal enerjiyi (dokunma, basınç, sıcaklık, doku hasarı) sinir sisteminin ortak dili olan aksiyon potansiyeline çevirmek. Somatosensoriyel bilgi ise beyne tek bir kabloyla değil, iki paralel ama anatomik-işlevsel olarak tamamen ayrı otoyolla taşınır: ince dokunma/konum için Arka Kordon, ağrı/sıcaklık için Anterolateral Sistem.`,
+    mechanisms: [
+      `Mekanoreseptörler ve Transdüksiyon: Dokunma, basınç, titreşim ve gerilme zar deformasyonu yaratarak mekano-duyarlı iyon kanallarını açar ve dereceli "reseptör potansiyeli" oluşturur. Eşik aşılırsa afferent lifte aksiyon potansiyeli frekansı uyaran şiddetini kodlar.`,
+      `Reseptör Adaptasyonu: Sürekli sabit uyarana karşı fazik reseptörler (örn. Pacini cisimciği — titreşim) hızla adapte olup sadece değişimi bildirir; tonik reseptörler (örn. nosiseptörler, kas iğciği, Merkel) ise uyaran sürdükçe ateşlemeye devam eder.`,
+      `Arka Kordon (Medial Lemniskus) Yolu: İnce dokunma (iki nokta ayrımı), titreşim ve propriosepsiyonu taşır. 1. nöron omurilikte sinaps yapmadan AYNI TARAFTA yükselir → Medullada sinaps yapıp çaprazlar → Talamus (VPL) üzerinden Primer Somatosensoriyel Kortekse (S1) ulaşır.`,
+      `Anterolateral (Spinotalamik) Sistem: Ağrı, sıcaklık ve kaba dokunmayı taşır. 1. nöron omurilik ARKA BOYNUZUNDA hemen sinaps yapar → 2. nöron omurilikte ÖN BEYAZ KOMİSSÜR üzerinden karşı tarafa geçer ve yükselir → Talamus ve retiküler ağlara ulaşır.`
+    ],
+    tableHeaders: [`Özellik`, `Arka Kordon – Medial Lemniskus`, `Anterolateral (Spinotalamik) Sistem`],
+    tableRows: [
+      [`Taşınan Duyular`, `İnce dokunma, titreşim, konum (propriosepsiyon)`, `Ağrı, sıcaklık, kaba dokunma`],
+      [`Lif Çapı & Hızı`, `Kalın, miyelinli (Aβ / Aα) — Çok hızlı`, `İnce (Aδ hızlı ağrı, C yavaş ağrı) — Daha yavaş`],
+      [`İlk Sinaps Yeri`, `Medulla (N. gracilis ve N. cuneatus)`, `Omurilik arka boynuzu`],
+      [`Çaprazlaşma (Dekussasyon)`, `Medullada (beyin sapı)`, `Omurilikte (ön beyaz komissür)`],
+      [`Tek Taraflı Omurilik Kesisi`, `Aynı tarafta (ipsilateral) titreşim/konum kaybı`, `Karşı tarafta (kontralateral) ağrı/ısı kaybı`]
+    ],
+    examTrap: `Sınav Tuzağı (Brown-Séquard Mantığı): Omuriliğin sağ yarısı kesilirse, kesinin altında SAĞ tarafta ince dokunma/titreşim/konum kaybı olurken; ağrı ve sıcaklık duyusu omurilikte zaten çapraz yaptığı için SOL tarafta kaybedilir!`
+  },
+  {
+    id: `u10`,
+    code: `10`,
+    source: `DUYU-2.pptx`,
+    title: `Özel Duyular: Görme, İşitme, Denge, Tat ve Koku`,
+    coreLogic: `Özel duyuların her biri özelleşmiş bir fiziksel veya kimyasal uyaranı elektriksel yanıta dönüştürür ancak sinyal yolları dikkat çekici farklar taşır. Görmede ışık fotoreseptörleri depolarize değil HİPERPOLARİZE eder; işitmede ses dalgası kohleadaki tüylü mekanoreseptörleri bükerek depolarize eder; vestibüler sistem başın açısal ve doğrusal ivmesini ayırır; koku duyusu ise talamusa uğramadan doğrudan kortekse ulaşan tek duyudur.`,
+    mechanisms: [
+      `Görme Fizyolojisi: Kornea (en büyük kırma gücü) ve lens (akomodasyonla odak ince ayarı) ışığı retinaya odaklar; iris/pupilla ışık miktarını ayarlar. Karanlıkta fotoreseptörler (basil ve koni) Na⁺ kanalları açık olduğu için depolarizedir ve glutamat salar. Işık geldiğinde cGMP yıkılır, Na⁺ kanalları kapanır ve fotoreseptör HİPERPOLARİZE olur. Bilgi optik sinir → talamus (LGN) → oksipital kortekse (V1) gider.`,
+      `İşitme Fizyolojisi: Ses titreşimi kulak zarı ve orta kulak kemikçikleriyle oval pencereye aktarılır; baziler membranın titreşimi Korti organındaki tüylü hücrelerin stereosilyalarını tektorial membrana sürter (mekanoreseptör). K⁺ girişiyle depolarizasyon oluşur; bilgi talamustaki Medial Genikulat Cisim (MGC) üzerinden temporal lobdaki primer işitme korteksine (Brodmann 41 ve 42) taşınır.`,
+      `Vestibüler Sistem (Denge): Yarım daire kanalları başın açısal (dönme) ivmelenmesini, otolit organlar (utrikulus ve sakkulus) ise doğrusal ivmelenme ve yerçekimini algılar. Bu bilgi dengeyi korur ve baş dönerken gözlerin hedefte kalmasını (vestibülo-oküler refleks) sağlar.`,
+      `Tat ve Koku: Tat tomurcuklarındaki reseptör hücrelerin apikal uzantıları tat poruna yönelir, bazal taraftaki afferent lifler sinyali taşır (tatlı, tuzlu, ekşi, acı, umami). Koku reseptör nöronları ise talamustan geçmeden doğrudan olfaktör bulbusa sinaps yapar.`
+    ],
+    tableHeaders: [`Özel Duyu`, `Reseptör Tipi & Uyaran`, `Talamus Aktarım İstasyonu`, `Primer Korteks Alanı`],
+    tableRows: [
+      [`Görme`, `Basil (alacakaranlık) ve Koni (renk/keskinlik) — Foton`, `Lateral Genikulat Cisim (LGN)`, `Oksipital lob (Brodmann 17)`],
+      [`İşitme`, `Kohlea Korti organı tüylü hücreleri — Mekanik`, `Medial Genikulat Cisim (MGC)`, `Temporal lob (Brodmann 41–42)`],
+      [`Denge`, `Yarım daire (açısal), Utrikulus/Sakkulus (doğrusal)`, `Vestibüler çekirdekler & serebellum`, `İnsular/parietal vestibüler alan`],
+      [`Tat & Koku`, `Kemoreseptörler (tat poru / olfaktör epitel)`, `Tat: Talamus VPM · Koku: Talamusa UĞRAMAZ`, `Tat: İnsula/operkulum · Koku: Piriform korteks`]
+    ],
+    examTrap: `Sınav Tuzağı: İşitme tüylü hücreleri endolenf sıvısı yüksek K⁺ içerdiği için Na⁺ yerine K⁺ girişiyle depolarize olur! Görme ise ışıkta hiperpolarizasyon oluşturan nadir reseptör mekanizmasıdır.`
+  },
+  {
+    id: `u11`,
+    code: `11`,
+    source: `OSS UYKU.pptx`,
+    title: `Otonom Sinir Sistemi, Reseptörler ve Uyku Fizyolojisi`,
+    coreLogic: `Otonom Sinir Sistemi (OSS) iç organları, düz kası, kalbi ve bezleri istemsiz yöneterek homeostazı sağlar. Sempatik ("savaş ya da kaç") ve parasempatik ("dinlen ve sindir") dallar aynı organ üzerinde genellikle zıt çalışır; ancak organ yanıtını belirleyen şey yalnızca nörotransmitter değil, hedef hücredeki RESEPTÖR TİPİ ve bağlı olduğu G-protein yolağıdır (α1→Gq, α2→Gi, β→Gs). Uyku ise pasif bir dinlenme değil, NREM ve REM evrelerinin döngüsel olarak birbirini izlediği aktif bir beyin sürecidir.`,
+    mechanisms: [
+      `Sempatik vs Parasempatik Anatomi ve Mediyatör: Sempatik pregangliyonik nöronlar torakolumbar (T1–L2) bölgeden çıkar (kısa pregangliyonik, uzun postgangliyonik); otonom gangliyonlarda tüm pregangliyonik lifler ACh (nikotinik reseptör) kullanır. Sempatik postgangliyonik uçlar çoğunlukla Noradrenalin, adrenal medulla kana Adrenalin/Noradrenalin salar. Parasempatik sistem kraniosakraldir (CN III, VII, IX, X ve S2–S4); uzun pregangliyonik ve hedef organa yakın kısa postgangliyonik liflerden ACh (muskarinik) salar.`,
+      `Adrenerjik Reseptör Sinyalizasyonu: α1 (Gq → IP₃/Ca²⁺ artışı → damar düz kasında vazokonstriksiyon, sfinkter kasılması, pupilla dilatasyonu); α2 (Gi → cAMP düşüşü → presinaptik noradrenalin salınım inhibisyonu); β1 (Gs → cAMP artışı → kalpte hız ve kasılma gücü artışı); β2 (Gs → cAMP artışı → bronkodilatasyon ve iskelet kası damarlarında gevşeme).`,
+      `Sindirim Sistemi Kontrolü: Sempatik etkinlik sindirim motilitesini ve salgıyı azaltırken sfinkterleri kasar; parasempatik etkinlik enterik sinir sistemi devreleriyle birlikte motiliteyi ve salgıyı artırır.`,
+      `Uyku Evreleri (NREM & REM): Uyanık gözler açıkken yüksek frekanslı beta dalgaları, gözler kapalı gevşekken alfa dalgaları görülür. NREM 1–3 boyunca beyin dalgaları yavaşlar ve genliği büyür (Evre 3: yavaş delta dalgaları; parasempatik baskın, kalp hızı ve solunum düşer). REM (paradoksal uyku) evresinde EEG uyanıklığa benzer (beta/desenkronize), hızlı göz hareketleri ve canlı rüyalar görülür ancak istemli kaslarda derin ATONİ vardır.`
+    ],
+    tableHeaders: [`Reseptör / Sistem`, `G-Proteini & İkinci Haberci`, `Başlıca Hedef Organlar`, `Fizyolojik Yanıt`],
+    tableRows: [
+      [`α1 Adrenerjik`, `Gq → PLC → IP₃ / DAG (Ca²⁺ artar)`, `Deri/splanknik arterioller, sfinkterler, iris radial kas`, `Vazokonstriksiyon, sfinkter kasılması, midriyazis`],
+      [`α2 Adrenerjik`, `Gi → Adenilat siklaz inhibe (cAMP düşer)`, `Presinaptik sempatik uçlar, pankreas β hücreleri`, `Noradrenalin ve insülin salınımını azaltır`],
+      [`β1 Adrenerjik`, `Gs → cAMP artar`, `Kalp (SA, AV, miyokard), böbrek JG hücreleri`, `Kalp hızı, ileti hızı, kontraktilite ve renin artar`],
+      [`β2 Adrenerjik`, `Gs → cAMP artar`, `Bronş düz kası, iskelet kası damarları, uterus`, `Bronkodilatasyon, vazodilatasyon, gevşeme`],
+      [`Muskarinik (M2 / M3)`, `M2: Gi · M3: Gq`, `Kalp (M2), GİS ve bronş düz kası/bezler (M3)`, `Kalp yavaşlar; GİS motilite, salgı ve bronkokonstriksiyon artar`]
+    ],
+    examTrap: `Sınav Tuzağı: Sempatik sistem aynı anda farklı damarlarda zıt etki yapabilir: deride ve bağırsaklarda α1 reseptörü baskın olduğu için vazokonstriksiyon yaparken, iskelet kası damarlarında ve bronşlarda β2 reseptörü aracılığıyla gevşeme (dilatasyon) sağlar!`
+  }
+];
+
+// ==================== 2. 121 FİNAL SINAVI SORUSU (HER ÜNİTEDEN 11 SORU) ====================
+const QUESTIONS = [
+  // --- ÜNİTE 1: FİZYOLOJİ.pdf (11 soru) ---
+  {
+    id: 1, unitId: `u1`, type: `Kavram Analizi`,
+    stem: `Fizyolojide "iç ortam" (milieu intérieur) kavramı anatomik ve işlevsel olarak aşağıdakilerden hangisini ifade eder?`,
+    options: [
+      `Hücre çekirdeği içindeki nükleoplazma sıvısını`,
+      `Hücrelerin doğrudan temas ettiği ve içinde yaşadığı hücre dışı sıvıyı (ekstrasellüler sıvı)`,
+      `Yalnızca mide-bağırsak lümeni içindeki sindirim sıvılarını`,
+      `Mitokondri matriksinde bulunan enzimatik ortamı`
+    ],
+    correct: 1,
+    explanation: `Hücreler dış çevreyle değil, kendilerini çevreleyen hücre dışı sıvıyla (plazma ve interstisyel sıvı) madde alışverişi yapar. Homeostazın temel amacı bu iç ortamın bileşimini sabit tutmaktır.`
+  },
+  {
+    id: 2, unitId: `u1`, type: `Mekanizma`,
+    stem: `Arteriyel kan basıncı aniden yükseldiğinde baroreseptörlerin kalp hızını düşürmesi ve damarları gevşetmesi hangi düzenleme ilkesine dayanır?`,
+    options: [
+      `Pozitif geri bildirim (feedforward amplifikasyon)`,
+      `Negatif geri bildirim (sapmayı tersine çeviren mekanizma)`,
+      `Kısır döngü (vicious cycle)`,
+      `Otokrin büyüme sinyali`
+    ],
+    correct: 1,
+    explanation: `Negatif geri bildirimde sonuç yanıtı, başlangıçtaki uyaranın yönünün tersine çalışır. Kan basıncı yükseldiğinde basıncı düşürücü yanıt üretilmesi homeostatik negatif feedback'tir.`
+  },
+  {
+    id: 3, unitId: `u1`, type: `Neden-Sonuç`,
+    stem: `Kandaki CO₂ kısmi basıncının (PaCO₂) yükselmesiyle solunum merkezinin uyarılıp solunum derinliği ve hızının artması hangi iki homeostatik sistemi doğrudan korur?`,
+    options: [
+      `Solunum gazları homeostazı ve asit-baz (pH) homeostazı`,
+      `Vücut sıcaklığı ve kan glikoz homeostazı`,
+      `Demir metabolizması ve eritropoez homeostazı`,
+      `Yalnızca serum albümin onkotik basıncı`
+    ],
+    correct: 0,
+    explanation: `CO₂ su ile birleşerek karbonik asit (H₂CO₃ → H⁺ + HCO₃⁻) oluşturduğu için PaCO₂ artışı hem solunum gazı dengesini hem de kan pH'sını (asidoz yönünde) etkiler; ventilasyon artışı ikisini birden düzeltir.`
+  },
+  {
+    id: 4, unitId: `u1`, type: `Karşılaştırma`,
+    stem: `Fizyolojik pozitif geri bildirim ile negatif geri bildirim arasındaki temel fark aşağıdakilerden hangisidir?`,
+    options: [
+      `Pozitif geri bildirim yalnızca hastalıklarda görülürken negatif geri bildirim sağlıklı durumda çalışır`,
+      `Negatif geri bildirim değişkeni ayar noktasına döndürür; pozitif geri bildirim ise bir olay tamamlanana dek başlangıç uyaranını katlayarak artırır`,
+      `Pozitif geri bildirim yalnızca endokrin bezlerde, negatif geri bildirim yalnızca sinirlerde çalışır`,
+      `Negatif geri bildirim ATP gerektirmezken pozitif geri bildirim ATP harcar`
+    ],
+    correct: 1,
+    explanation: `Doğum sancılarında oksitosin artışı, pıhtılaşma kaskadı ve aksiyon potansiyelindeki Na⁺ girişi fizyolojik pozitif geri bildirim örnekleridir; hedef olay (doğum, pıhtı, aksiyon potansiyeli zirvesi) tamamlanınca sonlanırlar.`
+  },
+  {
+    id: 5, unitId: `u1`, type: `Klinik Senaryo`,
+    stem: `Ağır bir kanama geçiren hastada kan basıncının düşmesiyle kalp kası koroner perfüzyonu azalır; zayıflayan kalp daha az kan pompalar ve kan basıncı daha da düşer. Bu tablo fizyolojik olarak neyi gösterir?`,
+    options: [
+      `Başarılı bir negatif geri bildirim adaptasyonunu`,
+      `İleri beslemeli (feedforward) termoregülasyonu`,
+      `Kontrolsüz pozitif geri bildirimin kısır döngüye (vicious cycle) dönüşmesini`,
+      `Asit-baz tampon sisteminin aşırı çalışmasını`
+    ],
+    correct: 2,
+    explanation: `Kan kaybı şiddetli olduğunda telafi mekanizmaları yetersiz kalır ve "düşük basınç → azalmış koroner akım → zayıf kalp → daha düşük basınç" şeklinde ölümcül bir pozitif geri bildirim kısır döngüsü oluşur.`
+  },
+  {
+    id: 6, unitId: `u1`, type: `Neden-Sonuç`,
+    stem: `Ekstrasellüler sıvıda glikoz, oksijen ve amino asit düzeylerinin düşmesinin hücreler üzerindeki doğrudan sonucu nedir?`,
+    options: [
+      `Hücreler enerji üretemez, protein sentezleyemez ve özelleşmiş işlevlerini kaybeder`,
+      `Hücreler pasif difüzyonla kendi glikozunu sentezleyerek sabitliği sağlar`,
+      `Hücre içi potasyum konsantrasyonu hızla yükselerek hiperpolarizasyon yaratır`,
+      `Plazma onkotik basıncı artarak hücreleri büzüştürür`
+    ],
+    correct: 0,
+    explanation: `Hücreler yaşamak, büyümek ve özel görevlerini yerine getirmek için iç ortamda uygun derişimde O₂, glikoz, iyonlar ve amino asitlere sürekli bağımlıdır.`
+  },
+  {
+    id: 7, unitId: `u1`, type: `Kavram Analizi`,
+    stem: `Bir kontrol sisteminin "kazancı" (gain) yüksekse bu durum homeostaz açısından ne anlama gelir?`,
+    options: [
+      `Değişkenin tamamen sıfırlanması anlamına gelir`,
+      `Sistemin bir bozulmayı düzeltmedeki etkinliğinin çok yüksek olduğu anlamına gelir (örn. baroreseptörlere kıyasla böbrek sıvı kontrolünün sonsuz kazancı)`,
+      `Pozitif geri bildirim hızının sınırsızlaştığını gösterir`,
+      `Ayar noktasının sürekli kaydığını ifade eder`
+    ],
+    correct: 1,
+    explanation: `Kazanç = Düzeltme / Kalan hata oranıdır. Yüksek kazançlı bir kontrol sistemi, sapmayı çok daha büyük oranda telafi eder.`
+  },
+  {
+    id: 8, unitId: `u1`, type: `Klinik Senaryo`,
+    stem: `Soğuk bir ortamda titreme başlaması, deri damarlarının daralması (vazokonstriksiyon) ve tiroid hormon salınımının artması hangi homeostatik merkezin koordinasyonuyla gerçekleşir?`,
+    options: [
+      `Oksipital korteksin`,
+      `Hipotalamusun termoregülasyon merkezinin`,
+      `Omuriliğin ön beyaz komissürünün`,
+      `Böbrek jukstaglomerüler aygıtının`
+    ],
+    correct: 1,
+    explanation: `Hipotalamus çekirdek vücut sıcaklığının ayar noktasını izler; soğukta ısı kaybını azaltmak için sempatik deri vazokonstriksiyonu, ısı üretmek için de kas titremesi başlatır.`
+  },
+  {
+    id: 9, unitId: `u1`, type: `Mekanizma`,
+    stem: `Aşağıdakilerden hangisi homeostatik bir negatif geri bildirim mekanizması DEĞİLDİR?`,
+    options: [
+      `Yüksek kan şekeri sonrası pankreastan insülin salınımı`,
+      `Aksiyon potansiyeli eşiğine ulaşıldığında voltaj kapılı Na⁺ kanallarının daha fazla Na⁺ kanalı açması`,
+      `Yüksek kan basıncında kalp hızının düşürülmesi`,
+      `Vücut sıcaklığı artınca ter bezlerinin aktive olması`
+    ],
+    correct: 1,
+    explanation: `Depolarizasyon → Na⁺ girişi → daha fazla depolarizasyon → daha fazla Na⁺ girişi döngüsü klasik bir pozitif geri bildirim (Hodgkin döngüsü) örneğidir.`
+  },
+  {
+    id: 10, unitId: `u1`, type: `Karşılaştırma`,
+    stem: `Sinir sistemi ile endokrin sistemin homeostazdaki işbirliği karşılaştırıldığında hangisi doğrudur?`,
+    options: [
+      `Sinir sistemi hızlı ve kısa süreli elektriksel-sinaptik yanıtlar verir; endokrin sistem hormonlarla daha yavaş ama yaygın ve kalıcı düzenleme yapar`,
+      `Endokrin sistem yalnızca dış ortama yanıt verir, sinir sistemi yalnızca iç ortama yanıt verir`,
+      `Sinir sistemi negatif geri bildirim kullanmaz`,
+      `Endokrin sistemin etki gösterebilmesi için reseptöre ihtiyacı yoktur`
+    ],
+    correct: 0,
+    explanation: `İki ana düzenleyici sistem birlikte çalışır: otonom/somatik sinirler milisaniyeler içinde lokal ve hızlı düzeltme sağlarken, hormonlar kan yoluyla dakikalar-günler süren metabolik dengeyi yönetir.`
+  },
+  {
+    id: 11, unitId: `u1`, type: `Neden-Sonuç`,
+    stem: `Ateşli bir enfeksiyon sırasında hipotalamik ayar noktasının (set point) 37 °C'den 39 °C'ye yükselmesi kişinin başlangıçta neden üşüme ve titreme hissetmesine yol açar?`,
+    options: [
+      `Gerçek vücut ısısı (37 °C) yeni ayar noktasının (39 °C) altında kaldığı için beyin vücudu "soğuk" algılayıp ısı üretir`,
+      `Ter bezleri aşırı çalıştığı için cilt soğur`,
+      `Pozitif geri bildirim tamamen durduğu için kaslar gevşer`,
+      `Asit-baz homeostazı bozulduğu için kaslar istemsiz kasılır`
+    ],
+    correct: 0,
+    explanation: `Pirojenler hipotalamik ayar noktasını yukarı çeker. Mevcut 37 °C sıcaklık yeni 39 °C hedefine göre düşük kaldığından negatif feedback mekanizması ısıyı yükseltmek için titreme ve vazokonstriksiyon başlatır.`
+  },
+
+  // --- ÜNİTE 2: HÜCRE.pptx (11 soru) ---
+  {
+    id: 12, unitId: `u2`, type: `Mekanizma`,
+    stem: `Hücre zarından oksijen (O₂) ve karbondioksit (CO₂) gibi küçük apolar gazların geçişi hangi mekanizmayla ve neden kolaylıkla gerçekleşir?`,
+    options: [
+      `Primer aktif taşıma ile, çünkü Na⁺/K⁺ pompası onları içeri çeker`,
+      `Fosfolipit çift tabaka içinden basit difüzyonla, çünkü yağda çözünürler ve taşıyıcı gerektirmezler`,
+      `Kolaylaştırılmış difüzyonla, çünkü akuaporin kanalları kullanırlar`,
+      `Ekzositozla, çünkü zar proteinleri tarafından paketlenirler`
+    ],
+    correct: 1,
+    explanation: `Lipofilik (yağda çözünen) maddeler ve gazlar hücre zarının hidrofobik lipit iç kısmında çözünerek doğrudan konsantrasyon gradyanı yönünde basit difüzyonla geçerler.`
+  },
+  {
+    id: 13, unitId: `u2`, type: `Karşılaştırma`,
+    stem: `Basit difüzyon ile kolaylaştırılmış difüzyonu ayıran en belirgin kinetik özellik nedir?`,
+    options: [
+      `Kolaylaştırılmış difüzyon doğrudan ATP tüketir`,
+      `Basit difüzyon yalnızca su molekülleri için geçerlidir`,
+      `Kolaylaştırılmış difüzyonda taşıyıcı protein sayısı sınırlı olduğundan konsantrasyon arttıkça hız bir maksimum değerde (Vmax) doygunluğa ulaşır`,
+      `Kolaylaştırılmış difüzyon maddeleri düşük yoğunluktan yüksek yoğunluğa taşır`
+    ],
+    correct: 2,
+    explanation: `Her ikisi de pasiftir (yokuş aşağıdır ve ATP harcamaz); ancak kolaylaştırılmış difüzyon taşıyıcı proteine bağlanmayı gerektirdiği için Vmax doygunluğu ve yarışmalı inhibisyon gösterir.`
+  },
+  {
+    id: 14, unitId: `u2`, type: `Klinik Senaryo`,
+    stem: `Bir eritrosit saf suya (hipotonik ortama) konulursa hücrede hangi olay gerçekleşir?`,
+    options: [
+      `Su ozmozla hücre dışına çıkar ve hücre büzüşür (krenasyon)`,
+      `Su ozmozla hücre içine girer, hücre şişer ve patlar (hemoliz)`,
+      `Na⁺/K⁺ pompası durduğu için hücre sabit kalır`,
+      `Hücre içine yalnızca glikoz girişi artar`
+    ],
+    correct: 1,
+    explanation: `Saf suda çözünen madde (ozmol) yoktur; hücre içi hipertonik kalır. Ozmoz kurallarına göre su, çözünen yoğunluğunun düşük olduğu dış ortamdan yüksek olduğu hücre içine net hareket eder ve zar gerilip yırtılır.`
+  },
+  {
+    id: 15, unitId: `u2`, type: `Neden-Sonuç`,
+    stem: `Hücreye enerji sağlayan mitokondriler siyanür ile zehirlenip ATP üretimi durursa Na⁺/K⁺-ATPaz pompasının durmasının hemen ardından hücre hacmine ne olur?`,
+    options: [
+      `Hücre içine Na⁺ ve beraberinde su birikerek hücre şişer`,
+      `Hücre tüm potasyumunu kaybettiği için hızla büzüşür`,
+      `Yalnızca aktif taşıma durur, ozmoz etkilenmez`,
+      `Hücre zarının lipit tabakası çözünür`
+    ],
+    correct: 0,
+    explanation: `Na⁺/K⁺ pompası hücre içindeki fazla sodyumu dışarı atarak ozmotik dengeyi koruyan ana mekanizmadır. Pompa durunca hücreye sızan Na⁺ dışarı atılamaz, ozmolarite artar ve su içeri girerek hücreyi şişirir.`
+  },
+  {
+    id: 16, unitId: `u2`, type: `Mekanizma`,
+    stem: `Bağırsak epitel hücresinde glikozun hücre içine düşük yoğunluktan yüksek yoğunluğa doğru sodyumla birlikte taşınması (SGLT1) neden "sekonder aktif taşıma" olarak adlandırılır?`,
+    options: [
+      `SGLT1 proteini kendi yapısında ATPaz enzimi taşıdığı için`,
+      `Glikozun yokuş yukarı taşınması doğrudan ATP'den değil, bazolateral Na⁺/K⁺ pompasının ATP harcayarak yarattığı Na⁺ konsantrasyon farkından enerji aldığı için`,
+      `Bu işlem yalnızca gece uyku sırasında gerçekleştiği için`,
+      `Taşıma sırasında glikoz parçalanarak ATP ürettiği için`
+    ],
+    correct: 1,
+    explanation: `Sekonder aktif taşımada ATP'yi harcayan başka bir pompadır (Na⁺/K⁺-ATPaz). Bu pompanın yarattığı "hücre dışı yüksek, hücre içi düşük Na⁺" gradyanı, SGLT üzerinden glikozu içeri sürükler.`
+  },
+  {
+    id: 17, unitId: `u2`, type: `Kavram Analizi`,
+    stem: `Sitoplazmanın organeller ve büyük partiküller dışında kalan berrak sıvı kısmına ne ad verilir ve içinde başlıca neler bulunur?`,
+    options: [
+      `Nükleoplazma; yalnızca DNA ve histonlar`,
+      `Sitozol; çözünmüş proteinler, elektrolitler, glikoz ve az miktarda lipit bileşikleri`,
+      `Ekstrasellüler matriks; yalnızca kollajen ve elastin`,
+      `Endoplazmik lümen; yalnızca sindirim asitleri`
+    ],
+    correct: 1,
+    explanation: `Hücre içi partiküllerin içinde dağıldığı sitoplazmanın berrak sıvı kısmı sitozoldür ve çözünmüş proteinler, elektrolitler, glikoz ile az miktarda lipit bileşiklerini içerir.`
+  },
+  {
+    id: 18, unitId: `u2`, type: `Karşılaştırma`,
+    stem: `Aşağıdaki pasif taşıma yollarından hangisi moleküllerin rastgele termal hareketiyle değil, doğrudan iki taraf arasındaki hidrostatik basınç farkıyla gerçekleşir?`,
+    options: [
+      `Basit difüzyon`,
+      `Ozmoz`,
+      `Filtrasyon`,
+      `Kolaylaştırılmış difüzyon`
+    ],
+    correct: 2,
+    explanation: `Filtrasyon (süzülme), kan basıncı gibi mekanik bir hidrostatik basınç farkı etkisiyle sıvı ve çözünmüş küçük moleküllerin yarı geçirgen zardan itilmesidir (örn. kapiller duvar ve böbrek glomerülü).`
+  },
+  {
+    id: 19, unitId: `u2`, type: `Mekanizma`,
+    stem: `Na⁺/K⁺-ATPaz pompası her bir çalışma döngüsünde iyonları hangi yönde ve hangi stokiyometrik oranda taşır?`,
+    options: [
+      `2 Na⁺ içeri, 3 K⁺ dışarı`,
+      `3 Na⁺ dışarı, 2 K⁺ içeri (elektrojenik pompa)`,
+      `3 Na⁺ içeri, 3 K⁺ dışarı (nötr pompa)`,
+      `1 Ca²⁺ dışarı, 3 Na⁺ içeri`
+    ],
+    correct: 1,
+    explanation: `Pompa her döngüde 3 pozitif yükü (Na⁺) dışarı atıp 2 pozitif yükü (K⁺) içeri alır; böylece net -1 yük farkı oluşturarak hem gradyanları korur hem de dinlenim potansiyeline küçük bir elektrojenik katkı sağlar.`
+  },
+  {
+    id: 20, unitId: `u2`, type: `Klinik Senaryo`,
+    stem: `Bir deneyde hücre dışındaki sıcaklık düşürülünce glikoz alım hızı dramatik şekilde düşüyor ve hücre dışındaki ortama yapısal olarak glikoza benzeyen galaktoz eklenince glikoz alımı daha da azalıyor. Bu bulgular glikoz girişinin hangi yolla olduğunu kanıtlar?`,
+    options: [
+      `Lipit tabakadan basit difüzyon`,
+      `Taşıyıcı aracılı kolaylaştırılmış difüzyon veya aktif taşıma`,
+      `Akuaporinlerden ozmoz`,
+      `Hidrostatik filtrasyon`
+    ],
+    correct: 1,
+    explanation: `Yarışmalı inhibisyon (benzer molekül galaktozun taşıyıcı için yarışması) ve yüksek sıcaklık duyarlılığı, bir zar taşıyıcı proteininin varlığını gösterir.`
+  },
+  {
+    id: 21, unitId: `u2`, type: `Neden-Sonuç`,
+    stem: `Bakterileri veya ölü doku artıklarını hücre içine alıp parçalayan bir makrofaj hücresinde hangi iki süreç doğrudan işbirliği içinde çalışır?`,
+    options: [
+      `Basit difüzyon ve ribozomal translasyon`,
+      `Fagositoz (endositoz) ve lizozomal hidrolitik sindirim`,
+      `Filtrasyon ve Golgi glikozilasyonu`,
+      `Ozmoz ve sentrozom bölünmesi`
+    ],
+    correct: 1,
+    explanation: `Büyük partiküller zardan doğrudan geçemez; zar içe çökerek fagositozla fagozom oluşturur ve bu kese asidik hidrolitik enzimler taşıyan lizozomla birleşerek içeriği sindirir.`
+  },
+  {
+    id: 22, unitId: `u2`, type: `Kavram Analizi`,
+    stem: `Hücre zarının temel iskeletini oluşturan fosfolipit moleküllerinin amfipatik özellik göstermesi zar yapısına nasıl bir avantaj sağlar?`,
+    options: [
+      `Hidrofilik başlar sulu iç/dış ortama bakarken hidrofobik yağ asidi kuyrukları merkezde birleşerek suda çözünen iyonlara karşı etkili bir bariyer oluşturur`,
+      `Tüm iyonların zardan serbestçe geçmesine izin verir`,
+      `Hücre zarını tamamen sert ve hareketsiz kılar`,
+      `ATP üretimini doğrudan zar içinde gerçekleştirir`
+    ],
+    correct: 0,
+    explanation: `Akıcı mozaik zar modeli amfipatik fosfolipitlerin kendiliğinden çift tabaka oluşturmasına dayanır; ortadaki hidrofobik çekirdek iyonların kontrolsüz kaçışını önler.`
+  },
+
+  // --- ÜNİTE 3: 3. HAFTA.pptx (11 soru) ---
+  {
+    id: 23, unitId: `u3`, type: `Mekanizma`,
+    stem: `Dinlenim evresindeki (-70 mV) bir sinir lifinde iyon kanallarının durumu aşağıdakilerden hangisidir?`,
+    options: [
+      `Voltaj kapılı Na⁺ kanalları tamamen açık, sızıntı kanalları kapalıdır`,
+      `Voltaj kapılı Na⁺ ve K⁺ kanalları kapalı, yalnızca sızıntı (leak) kanalları açıktır`,
+      `Voltaj kapılı Ca²⁺ kanalları sürekli açıktır`,
+      `Tüm iyon kanalları kapalıdır, zar tamamen yalıtkandır`
+    ],
+    correct: 1,
+    explanation: `Dinlenim zar potansiyelinde voltaj kapılı Na⁺ ve K⁺ kanalları kapalıdır; açık olan sızıntı kanalları (özellikle K⁺ sızıntısı) zarın içini dışa göre yaklaşık -70 mV negatif tutar.`
+  },
+  {
+    id: 24, unitId: `u3`, type: `Karşılaştırma`,
+    stem: `Nernst denklemi ile Goldman-Hodgkin-Katz (GHK) denklemi arasındaki temel fark nedir?`,
+    options: [
+      `Nernst denklemi tek bir iyonun denge potansiyelini hesaplarken, GHK denklemi zarın farklı iyonlara (K⁺, Na⁺, Cl⁻) olan geçirgenliklerini de hesaba katarak gerçek membran potansiyelini verir`,
+      `Nernst denklemi yalnızca kaslarda, GHK yalnızca nöronlarda geçerlidir`,
+      `GHK denklemi iyon konsantrasyonlarını kullanmaz`,
+      `Nernst denklemi sinaps yarığındaki nörotransmitter miktarını ölçer`
+    ],
+    correct: 0,
+    explanation: `Gerçek bir hücre zarı birden fazla iyona geçirgendir; GHK denklemi hangi iyonun geçirgenliği yüksekse zar potansiyelinin o iyonun Nernst denge potansiyeline yaklaşacağını gösterir.`
+  },
+  {
+    id: 25, unitId: `u3`, type: `Neden-Sonuç`,
+    stem: `Bir deneyde nöronun dış ortamındaki Na⁺ konsantrasyonu yarıya düşürülürse aksiyon potansiyelinin hangi özelliği belirgin biçimde değişir?`,
+    options: [
+      `İstirahat potansiyeli -95 mV'a düşer`,
+      `Depolarizasyon hızı yavaşlar ve aksiyon potansiyelinin tepe (pik) değeri düşer`,
+      `Hiperpolarizasyon fazı tamamen kaybolur`,
+      `Sinaptik yarık genişliği 40 nm'den 80 nm'ye çıkar`
+    ],
+    correct: 1,
+    explanation: `Aksiyon potansiyelinin yükselen kolunu (depolarizasyon) hücre dışından içeri giren Na⁺ akışı oluşturur. Dış Na⁺ azalınca Na⁺'nın elektrokimyasal itici gücü ve Nernst potansiyeli düşer, pik genliği azalır.`
+  },
+  {
+    id: 26, unitId: `u3`, type: `Karşılaştırma`,
+    stem: `Dereceli (lokal) potansiyeller ile aksiyon potansiyeli karşılaştırıldığında aşağıdakilerden hangisi yanlıştır?`,
+    options: [
+      `Dereceli potansiyeller uyaran şiddetiyle orantılıdır, aksiyon potansiyeli "ya hep ya hiç" yasasına uyar`,
+      `Dereceli potansiyeller mesafe ile sönümlenir, aksiyon potansiyeli genliğini kaybetmeden iletilir`,
+      `Dereceli potansiyeller sumasyona (toplanmaya) uğrayabilir, aksiyon potansiyeli mutlak refrakter dönemde toplanamaz`,
+      `Dereceli potansiyeller yalnızca voltaj kapılı Na⁺ kanallarıyla oluşur`
+    ],
+    correct: 3,
+    explanation: `Dereceli potansiyeller (EPSP, IPSP, reseptör potansiyeli) genellikle ligand kapılı veya mekanik kanallarla dendrit/somada oluşur; voltaj kapılı Na⁺ kanalları akson tepeciğinden itibaren aksiyon potansiyelini üretir.`
+  },
+  {
+    id: 27, unitId: `u3`, type: `Mekanizma`,
+    stem: `Kimyasal bir sinapsta sinyal iletiminin neden her zaman presinaptik nörondan postsinaptik nörona doğru tek yönlü olduğunu en iyi açıklayan yapısal gerçek nedir?`,
+    options: [
+      `Sinaptik yarığın elektrik akımını iletmemesi`,
+      `Nörotransmitter dolu veziküllerin yalnızca presinaptik uçta, nörotransmitteri tanıyan reseptörlerin ise yalnızca postsinaptik zarda bulunması`,
+      `Miyelin kılıfının sadece dendritlerde bulunması`,
+      `Ca²⁺ iyonlarının yalnızca postsinaptik hücrede yer alması`
+    ],
+    correct: 1,
+    explanation: `Sinaps 20–40 nm'lik bir yarıktır; kimyasal paketi salan vezikül ve Ca²⁺ kanalları yalnızca presinaptik terminalde, bunu okuyan ligand kapılı reseptörler yalnızca postsinaptik zarda bulunur.`
+  },
+  {
+    id: 28, unitId: `u3`, type: `Klinik Senaryo`,
+    stem: `Balon balığı zehri olan tetrodotoksin (TTX) voltaj kapılı Na⁺ kanallarını seçici olarak bloke eder. TTX uygulanan bir nöronda aşağıdakilerden hangisinin gözlenmesi beklenir?`,
+    options: [
+      `Dinlenim membran potansiyelinin -70 mV'ta kalmaya devam etmesi ancak uyaran verilse bile aksiyon potansiyeli oluşmaması`,
+      `İstirahat membran potansiyelinin +30 mV'a çıkması`,
+      `Sinaptik veziküllerin kendiliğinden boşalması`,
+      `K⁺ sızıntı kanallarının hızla parçalanması`
+    ],
+    correct: 0,
+    explanation: `Dinlenimde voltaj kapılı Na⁺ kanalları zaten kapalı olduğu için RMP korunur (-70 mV); ancak depolarizasyon için gereken hızlı Na⁺ akışı engellendiğinden aksiyon potansiyeli doğamaz.`
+  },
+  {
+    id: 29, unitId: `u3`, type: `Neden-Sonuç`,
+    stem: `Presinaptik akson terminalinde voltaj kapılı Ca²⁺ kanalları bloke edilirse aksiyon potansiyeli terminale ulaştığında ne olur?`,
+    options: [
+      `Postsinaptik hücrede çok güçlü bir EPSP oluşur`,
+      `Sinaptik veziküller zarla kaynaşamaz ve nörotransmitter salınımı durur`,
+      `Aksiyon potansiyeli sinaptik yarıktan sıçrayarak geçer`,
+      `Postsinaptik reseptör sayısı iki katına çıkar`
+    ],
+    correct: 1,
+    explanation: `Sinapsta elektriksel sinyali kimyasala çeviren tetikleyici iyon Ca²⁺'dır. Terminale Ca²⁺ girişi olmazsa vezikül ekzositozu gerçekleşemez.`
+  },
+  {
+    id: 30, unitId: `u3`, type: `Kavram Analizi`,
+    stem: `Mutlak refrakter periyot sırasında yeni bir aksiyon potansiyelinin (uyaran ne kadar güçlü olursa olsun) oluşturulamamasının moleküler nedeni nedir?`,
+    options: [
+      `Na⁺/K⁺ pompasının geçici olarak durması`,
+      `Voltaj kapılı Na⁺ kanallarının inaktivasyon kapılarının kapalı olması ve zar repolarize olana dek açılamaması`,
+      `Hücre dışındaki tüm Na⁺ iyonlarının tükenmiş olması`,
+      `Postsinaptik reseptörlerin duyarsızlaşması`
+    ],
+    correct: 1,
+    explanation: `Mutlak refrakter dönem boyunca Na⁺ kanalları "inaktif" durumdadır; bu inaktivasyon durumu yalnızca zarın yeniden negatifleşmesiyle (repolarizasyon) ortadan kalkar.`
+  },
+  {
+    id: 31, unitId: `u3`, type: `Mekanizma`,
+    stem: `Bir postsinaptik nöronda inhibitör bir nörotransmitter (örn. GABA) Cl⁻ kanallarını açtığında zarda nasıl bir değişim olur ve bunun sonucu nedir?`,
+    options: [
+      `Cl⁻ hücre içine girer, zar hiperpolarize olur (IPSP) ve eşik değere ulaşmak zorlaşır`,
+      `Cl⁻ hücre dışına çıkar, zar depolarize olur (EPSP)`,
+      `Doğrudan aksiyon potansiyeli başlar`,
+      `Miyelin kılıfı kalınlaşır`
+    ],
+    correct: 0,
+    explanation: `Negatif yüklü Cl⁻ iyonunun hücre içine girmesi iç potansiyeli daha da negatif yapar (hiperpolarizasyon / IPSP), nöronu -55 mV eşiğinden uzaklaştırarak uyarılmasını baskılar.`
+  },
+  {
+    id: 32, unitId: `u3`, type: `Karşılaştırma`,
+    stem: `Merkezî sinir sisteminde ve periferik sinir sisteminde miyelin kılıfını üreten glia hücreleri sırasıyla hangileridir?`,
+    options: [
+      `Astrositler — Mikroglia`,
+      `Oligodendrositler — Schwann hücreleri`,
+      `Schwann hücreleri — Oligodendrositler`,
+      `Ependim hücreleri — Astrositler`
+    ],
+    correct: 1,
+    explanation: `MSS'de tek bir oligodendrosit birden fazla aksonu miyelinlerken, PSS'de her Schwann hücresi tek bir akson segmentini miyelinler. Ranvier boğumları arasında saltatuar (atlamalı) ileti hızı çok artırır.`
+  },
+  {
+    id: 33, unitId: `u3`, type: `Klinik Senaryo`,
+    stem: `Multipl skleroz (MS) hastalarında MSS aksonlarındaki miyelin kılıfının hasar görmesi neden sinir iletiminde yavaşlamaya ve iletim bloğuna yol açar?`,
+    options: [
+      `Yalıtım kaybolduğu için akım zar boyunca sızar ve Ranvier boğumları arasındaki hızlı atlamalı (saltatuar) ileti bozulur`,
+      `Sinaptik yarık 100 nm'ye genişler`,
+      `Nöronların dinlenim potansiyeli +50 mV olur`,
+      `Astrositler nörotransmitter salgılamayı durdurur`
+    ],
+    correct: 0,
+    explanation: `Miyelin zar direncini artırıp kapasitansı düşürerek akımın kaybolmadan bir sonraki Ranvier boğumuna atlamasını sağlar. Demiyelinizasyonda akım dağılır ve ileti yavaşlar/durur.`
+  },
+
+  // --- ÜNİTE 4: KAS-1.pptx (11 soru) ---
+  {
+    id: 34, unitId: `u4`, type: `Mekanizma`,
+    stem: `İskelet kasında aksiyon potansiyeli T-tübüllere ulaştığında sarkoplazmik retikulumdan (SR) Ca²⁺ salınımını başlatan moleküler eşleşme nedir?`,
+    options: [
+      `T-tübüldeki voltaj duyarlı DHP reseptörünün SR'deki riyanodin (RyR1) kanalını mekanik olarak açması`,
+      `ACh molekülünün doğrudan SR içine girmesi`,
+      `ATP'nin aktif olarak Ca²⁺'yı SR dışına pompalaması`,
+      `Miyozin başının T-tübülü delmesi`
+    ],
+    correct: 0,
+    explanation: `İskelet kasında T-tübüldeki dihidropiridin (DHP) reseptörü ile SR'deki riyanodin reseptörü (RyR1) fiziksel temas halindedir; depolarizasyonla DHP'nin şekil değiştirmesi RyR1'i açar.`
+  },
+  {
+    id: 35, unitId: `u4`, type: `Neden-Sonuç`,
+    stem: `Ölümden birkaç saat sonra ATP üretiminin durmasıyla kasların sertleşip kilitlenmesine (rigor mortis) yol açan temel moleküler basamak hangisidir?`,
+    options: [
+      `Troponinin parçalanması`,
+      `Miyozin başının aktine sıkıca bağlı kalması ve ayrılabilmesi için gereken yeni ATP molekülünün bulunmaması`,
+      `Asetilkolinin sinapsta aşırı birikmesi`,
+      `T-tübüllerin tıkanması`
+    ],
+    correct: 1,
+    explanation: `Çapraz köprü döngüsünde miyozin başının aktinden ayrılabilmesi için miyozine YENİ bir ATP bağlanması şarttır. ATP tükenince köprüler ayrılamaz ve kas katılaşır.`
+  },
+  {
+    id: 36, unitId: `u4`, type: `Kavram Analizi`,
+    stem: `İskelet kası kasılması sırasında sarkomer bantlarından hangisinin uzunluğu SABİT kalır, hangileri DARALIR?`,
+    options: [
+      `I bandı sabit kalır; A ve H bantları daralır`,
+      `A bandı sabit kalır; I bandı ve H bölgesi daralır, Z çizgileri birbirine yaklaşır`,
+      `H bölgesi uzar; A bandı daralır`,
+      `Tüm bantlar aynı oranda uzar`
+    ],
+    correct: 1,
+    explanation: `Aktin ve miyozin filamentlerinin boyları değişmez; aktinler miyozinlerin arasına doğru kayar. A bandı miyozin boyunu temsil ettiği için değişmez, yalnızca aktin olan I bandı ve yalnızca miyozin olan H bölgesi daralır.`
+  },
+  {
+    id: 37, unitId: `u4`, type: `Mekanizma`,
+    stem: `İskelet kasında kasılmanın sona erip gevşemenin gerçekleşmesi için Ca²⁺ iyonları sarkoplazmadan nasıl uzaklaştırılır?`,
+    options: [
+      `Pasif difüzyonla hücre dışına çıkar`,
+      `SERCA pompası aracılığıyla ATP harcanarak sarkoplazmik retikuluma (SR) geri pompalanır`,
+      `Troponin tarafından parçalanır`,
+      `Na⁺ kanallarından T-tübüle geçer`
+    ],
+    correct: 1,
+    explanation: `Gevşeme pasif bir bırakma değildir; SERCA (SR Ca²⁺-ATPaz) pompası ATP tüketerek sitoplazmadaki Ca²⁺'yı SR içine taşır, böylece troponin Ca²⁺'yı bırakır ve tropomiyozin aktini tekrar örter.`
+  },
+  {
+    id: 38, unitId: `u4`, type: `Kavram Analizi`,
+    stem: `"Motor ünite" kavramı aşağıdakilerden hangisini tanımlar?`,
+    options: [
+      `Tek bir kas lifindeki tüm mitokondrilerin toplamını`,
+      `Bir alfa motor nöron ve onun akson dallarıyla uyardığı tüm iskelet kası liflerini`,
+      `İki Z çizgisi arasındaki tek bir kasılma birimini`,
+      `Yalnızca nöromüsküler kavşaktaki ACh reseptörlerini`
+    ],
+    correct: 1,
+    explanation: `Motor ünite, bir motor nöron ve ona bağlı kas liflerinden oluşan işlevsel birimdir. Normal iletide bir motor nöron ateşlendiğinde ünitesindeki tüm lifler birlikte etkinleşir.`
+  },
+  {
+    id: 39, unitId: `u4`, type: `Karşılaştırma`,
+    stem: `Göz kasları gibi çok hassas hareketler yapan kaslarda motor ünite yapısı, uyluk (kuadriseps) gibi kaba güç üreten kaslarla nasıl farklılık gösterir?`,
+    options: [
+      `Göz kaslarında tek bir motor nöron çok az sayıda (5–10) kas lifini uyararak ince derecelendirme sağlar; uyluk kasında bir nöron yüzlerce lifi uyarır`,
+      `Göz kaslarında motor ünite yoktur`,
+      `Uyluk kasında bir nöron yalnızca 1 kas lifini uyarır`,
+      `Göz kaslarında ACh yerine noradrenalin kullanılır`
+    ],
+    correct: 0,
+    explanation: `Motor nöron başına düşen kas lifi sayısı azaldıkça (küçük motor ünite) kuvvet basamakları incelir ve hassas motor kontrol mümkün olur.`
+  },
+  {
+    id: 40, unitId: `u4`, type: `Klinik Senaryo`,
+    stem: `Myastenia gravis hastalarında nöromüsküler kavşaktaki nikotinik ACh reseptörlerine karşı otoantikorlar gelişir. Bu durumun kas üzerindeki doğrudan fizyolojik sonucu nedir?`,
+    options: [
+      `Son plak potansiyeli (EPP) küçülür, kas lifinde aksiyon potansiyeli üretimi zorlaşır ve tekrarlayan hareketlerde çabuk yorulan kas güçsüzlüğü gelişir`,
+      `Kaslarda sürekli tetanik kasılma ve spazm oluşur`,
+      `SR'den Ca²⁺ salınımı kontrolsüz artar`,
+      `Motor nöron miyelin kılıfı erir`
+    ],
+    correct: 0,
+    explanation: `Fonksiyonel ACh reseptör sayısı azaldığı için salınan ACh yeterli depolarizasyon (EPP) yaratamaz; güvenlik faktörü düşer ve özellikle tekrarlayan uyarılarda kas güçsüzlüğü görülür.`
+  },
+  {
+    id: 41, unitId: `u4`, type: `Mekanizma`,
+    stem: `Tüm bir iskelet kasının ürettiği kasılma kuvveti hangi iki temel mekanizmayla kademeli olarak artırılır?`,
+    options: [
+      `Kas lifi aksiyon potansiyelinin voltajını +30 mV'tan +90 mV'a çıkarmak`,
+      `Etkin motor ünite sayısını artırmak (rekrütman) ve motor nöron uyarı frekansını artırmak (sumasyon/tetani)`,
+      `Sarkomerdeki miyozin boyunu uzatmak`,
+      `T-tübül çapını daraltmak`
+    ],
+    correct: 1,
+    explanation: `Tek bir kas lifi ya hep ya hiç yanıtı verir; ancak tüm kasın gücü devreye alınan motor ünite sayısı ve uyarı sıklığıyla (frekans sumasyonu) derecelenir.`
+  },
+  {
+    id: 42, unitId: `u4`, type: `Neden-Sonuç`,
+    stem: `Asetilkolinesteraz enzimini inhibe eden bir organofosfat veya ilaç (örn. neostigmin) nöromüsküler kavşağa etki ettiğinde başlangıçta ne olur?`,
+    options: [
+      `ACh sinapsta yıkılamaz, reseptörleri uzun süre uyararak son plak potansiyelini uzatır ve aşırı uyarı/fasikülasyonlara (ardından depolarizasyon bloğuna) yol açar`,
+      `Motor nörondan ACh salınımı tamamen durur`,
+      `Kas lifi doğrudan hiperpolarize olur`,
+      `DHP reseptörleri SR'den ayrılır`
+    ],
+    correct: 0,
+    explanation: `Asetilkolinesterazın baskılanması sinaptik aralıkta ACh'nin birikmesine neden olur; düşük dozda myastenia gravis tedavisinde iletiyi güçlendirirken, aşırı dozda sürekli depolarizasyonla kas felcine yol açar.`
+  },
+  {
+    id: 43, unitId: `u4`, type: `Karşılaştırma`,
+    stem: `Ağır bir yükü yerinden kaldıramadan itmeye çalışırken kasın gerimi arttığı halde boyunun değişmemesi hangi kasılma tipidir?`,
+    options: [
+      `İzotonik konsantrik kasılma`,
+      `İzometrik kasılma`,
+      `İzotonik eksantrik kasılma`,
+      `Latch kasılması`
+    ],
+    correct: 1,
+    explanation: `İzo-metrik ("aynı uzunluk") kasılmada kas kuvvet/gerim üretir ancak dış yük kasın ürettiği kuvvetten büyük olduğu için kas boyu kısalmaz (mekanik iş yapılmaz ama enerji harcanır).`
+  },
+  {
+    id: 44, unitId: `u4`, type: `Neden-Sonuç`,
+    stem: `Kas hücresi çok yüksek frekansta art arda uyarıldığında gevşemeye fırsat kalmadan maksimum ve sürekli bir kasılma platosuna ulaşmasına ne ad verilir ve bunun hücresel sebebi nedir?`,
+    options: [
+      `Tam tetani; önceki sarsıdaki Ca²⁺ SR'ye geri pompalanmadan yeni Ca²⁺ salınmasıyla sitoplazmik Ca²⁺'nın sürekli yüksek kalması`,
+      `Rigor mortis; ATP'nin tamamen tükenmesi`,
+      `Treppe olayı; T-tübüllerin genişlemesi`,
+      `Hiperpolarizasyon bloğu; K⁺ kanallarının açık kalması`
+    ],
+    correct: 0,
+    explanation: `İskelet kasının aksiyon potansiyeli çok kısa (~1–2 ms) sürerken mekanik kasılma çok uzun sürer (~50–100 ms); bu yüzden ardışık uyarılar mekanik olarak toplanır (sumasyon) ve tam tetani oluşturur.`
+  },
+
+  // --- ÜNİTE 5: kas-2.pptx (11 soru) ---
+  {
+    id: 45, unitId: `u5`, type: `Mekanizma`,
+    stem: `Düz kasta troponin proteini bulunmadığı halde Ca²⁺ artışı kasılmayı hangi moleküler basamak üzerinden tetikler?`,
+    options: [
+      `Ca²⁺ kalmoduline bağlanır → Miyozin Hafif Zincir Kinaz (MLCK) aktive olur → miyozin hafif zinciri fosforillenerek aktinle çapraz köprü kurar`,
+      `Ca²⁺ doğrudan tropomiyozini parçalayarak aktini açığa çıkarır`,
+      `Ca²⁺ yoğun cisimcikleri fosforiller`,
+      `Ca²⁺ ATP'yi doğrudan aktine bağlar`
+    ],
+    correct: 0,
+    explanation: `Düz kasta düzenleme aktin-troponin üzerinden değil, miyozin üzerinden yapılır: Ca²⁺–Kalmodulin kompleksi MLCK'yi çalıştırır ve miyozin fosforillenince çapraz köprü döngüsü başlar.`
+  },
+  {
+    id: 46, unitId: `u5`, type: `Kavram Analizi`,
+    stem: `Düz kasın damar duvarında veya sfinkterlerde çok az ATP harcayarak uzun süre yüksek gerimi koruyabilmesini sağlayan özel mekanizma nedir?`,
+    options: [
+      `Tetanik sumasyon`,
+      `Kilitlenme (latch) mekanizması`,
+      `DHP–RyR1 mekanik eşleşmesi`,
+      `İnterkale disk senkronizasyonu`
+    ],
+    correct: 1,
+    explanation: `Düz kasta çapraz köprü döngüsü çok yavaştır ve fosforlanmış miyozin defosforile olduktan sonra bile aktinden yavaş ayrılarak "latch (kilitlenme)" köprüsü oluşturur; böylece düşük enerji maliyetiyle tonus korunur.`
+  },
+  {
+    id: 47, unitId: `u5`, type: `Karşılaştırma`,
+    stem: `Tek birimli (visseral) düz kas ile çok birimli düz kas arasındaki temel işlevsel fark nedir?`,
+    options: [
+      `Tek birimli düz kas hücreleri gap junctionlarla bağlıdır ve senkronize kasılır (bağırsak, uterus); çok birimli düz kas lifleri ise birbirinden bağımsız uyarılır (iris, büyük arterler)`,
+      `Çok birimli düz kasta troponin vardır`,
+      `Tek birimli düz kas yalnızca somatik sinirlerle uyarılır`,
+      `Çok birimli düz kasta miyozin yoktur`
+    ],
+    correct: 0,
+    explanation: `Tek birimli düz kasta uyarı gap junctionlar üzerinden tüm tabakaya yayılır; çok birimlide ise her lif kendi otonom sinir ucuyla bağımsız ve ince kontrol edilir.`
+  },
+  {
+    id: 48, unitId: `u5`, type: `Neden-Sonuç`,
+    stem: `Düz kasta Miyozin Hafif Zincir Fosfataz (MLCP) enzimi aktive edildiğinde ne gerçekleşir?`,
+    options: [
+      `Miyozin hafif zincirindeki fosfat grubu koparılır ve düz kas GEVŞER`,
+      `Hücre içine hızla Ca²⁺ dolar ve kasılma şiddetlenir`,
+      `Kalmodulin parçalanır`,
+      `Aksiyon potansiyeli süresi uzar`
+    ],
+    correct: 0,
+    explanation: `MLCK miyozini fosforilleyerek kasılmayı başlatırken, MLCP miyozinden fosfatı uzaklaştırarak (defosforilasyon) kasılmayı sonlandırır ve gevşemeyi sağlar.`
+  },
+  {
+    id: 49, unitId: `u5`, type: `Mekanizma`,
+    stem: `Düz kasın iskelet kasına göre boyunun çok daha geniş bir aralıkta (örneğin idrar kesesi veya mide dolarken) gerilebilmesine rağmen hala kuvvet üretebilmesinin yapısal nedeni nedir?`,
+    options: [
+      `İnterkale disklerin esnemesi`,
+      `Aktin ve miyozin filamentlerinin düzenli Z-çizgili sarkomerler yerine yoğun cisimcikler etrafında çapraz/ağsı düzenlenmesi`,
+      `Sarkoplazmik retikulumun hiç bulunmaması`,
+      `Çok çekirdekli dev liflerden oluşması`
+    ],
+    correct: 1,
+    explanation: `Düz kasta sarkomer sınırı (Z çizgisi) yoktur; aktin filamentleri yoğun cisimciklere (dense bodies) tutunur ve bu esnek ağ düz kasın büyük ölçüde gerilse bile etkin çapraz köprü kurabilmesini sağlar.`
+  },
+  {
+    id: 50, unitId: `u5`, type: `Neden-Sonuç`,
+    stem: `Kalp kası hücrelerinin birbirine interkale disklerle bağlanması ve bu disklerde bolca gap junction bulunması kalbe nasıl bir özellik kazandırır?`,
+    options: [
+      `İyonların hücreden hücreye hızla geçmesini sağlayarak atriyum ve ventriküllerin işlevsel bir sinsityum gibi eşzamanlı kasılmasını sağlar`,
+      `Kalp kasının istemli kontrol edilmesini sağlar`,
+      `Kalp kasının düz kas gibi kalmodulin kullanmasına yol açar`,
+      `Her kalp kası hücresinin kendi ayrı motor nöronuyla uyarılmasını gerektirir`
+    ],
+    correct: 0,
+    explanation: `Gap junctionlar düşük dirençli elektriksel köprülerdir; bir hücredeki aksiyon potansiyeli komşu tüm hücrelere yayılır ve tüm odacık tek bir pompa gibi kasılır.`
+  },
+  {
+    id: 51, unitId: `u5`, type: `Klinik Senaryo`,
+    stem: `Yüksek tansiyon tedavisinde kullanılan kalsiyum kanal blokerleri (örn. nifedipin, amlodipin), damar düz kasındaki L-tipi Ca²⁺ kanallarını bloke ederek tansiyonu nasıl düşürür?`,
+    options: [
+      `Hücre dışından düz kasa Ca²⁺ girişini azaltarak MLCK aktivasyonunu düşürür, damar düz kasını gevşetir (vazodilatasyon)`,
+      `Troponin-C'yi bloke ederek iskelet kaslarını gevşetir`,
+      `Böbrekten eritropoietin salınımını artırır`,
+      `Kalmodulin üretimini durdurur`
+    ],
+    correct: 0,
+    explanation: `Düz kas kasılmasında hücre dışı Ca²⁺ girişi kritik öneme sahiptir. L-tipi kanallar bloke edilince hücre içi Ca²⁺ düşer, MLCK azalır ve damar direnci (TPR) geriler.`
+  },
+  {
+    id: 52, unitId: `u5`, type: `Mekanizma`,
+    stem: `Kalp kası aksiyon potansiyelindeki uzun "plato fazı" (Faz 2) hangi iyon hareketiyle oluşur ve neden yaşamsaldır?`,
+    options: [
+      `Yavaş L-tipi Ca²⁺ kanallarından içeri Ca²⁺ girmesiyle oluşur; uzun mutlak refrakter dönem yaratarak kalbin tetaniye girmesini önler`,
+      `Cl⁻ çıkışıyla oluşur; kalp hızını 200'e çıkarır`,
+      `Hızlı Na⁺ kanallarının açık kalmasıyla oluşur`,
+      `K⁺ içeri girmesiyle oluşur`
+    ],
+    correct: 0,
+    explanation: `Kalp kası gevşeyip kanla dolmadan tekrar kasılamaz. Plato fazı hem kasılma için Ca²⁺ sağlar hem de refrakter dönemi kasılma süresince uzatarak tetaniyi imkansız kılar.`
+  },
+  {
+    id: 53, unitId: `u5`, type: `Karşılaştırma`,
+    stem: `Düz kasın iskelet kasından farklı olarak yalnızca sinirsel uyarıyla değil, gerilme, hormonlar (oksitosin, anjiyotensin II), lokal metabolitler (NO, adenozin) ve spontan pacemaker dalgalarıyla da uyarılabilmesi neyi gösterir?`,
+    options: [
+      `Düz kas zarının hem mekanik, hem kimyasal/hormonal hem de miyojenik uyaranlara duyarlı olduğunu`,
+      `Düz kasın otonom sinir sisteminden hiç etkilenmediğini`,
+      `Düz kasta reseptör bulunmadığını`,
+      `Düz kasın aksiyon potansiyeli üretemediğini`
+    ],
+    correct: 0,
+    explanation: `İskelet kası mutlaka somatik motor nöron aksiyon potansiyeli isterken; düz kas otonom sinirler, hormonlar, gerilme ve lokal doku faktörleri (farmakomekanik eşleşme dahil) ile yönetilir.`
+  },
+  {
+    id: 54, unitId: `u5`, type: `Kavram Analizi`,
+    stem: `Düz kasta T-tübül sisteminin yerini alan, hücre zarında Ca²⁺ girişini ve sinyal iletimini organize eden küçük cepçiklere ne ad verilir?`,
+    options: [
+      `Kaveolalar`,
+      `Ranvier boğumları`,
+      `İnterkale diskler`,
+      `Tat porları`
+    ],
+    correct: 0,
+    explanation: `Düz kasta iskelet kasındaki T-tübüller bulunmaz; zar yüzeyindeki kaveola adı verilen küçük girintiler yüzey alanını artırır ve SR ile yakın komşulukta Ca²⁺ sinyalizasyonuna katılır.`
+  },
+  {
+    id: 55, unitId: `u5`, type: `Neden-Sonuç`,
+    stem: `Endotel hücrelerinden salgılanan Nitrik Oksit (NO) damar düz kasına geçtiğinde cGMP düzeyini yükseltir. Bu sinyalin damar çapı üzerindeki sonucu nedir?`,
+    options: [
+      `MLCP aktive olur (ve hücre içi Ca²⁺ azalır), düz kas gevşer ve VAZODİLATASYON gerçekleşir`,
+      `MLCK aktive olur ve damar daralır`,
+      `Latch köprüleri kilitlenir`,
+      `Kalp hızı iki katına çıkar`
+    ],
+    correct: 0,
+    explanation: `NO → guanilat siklaz → cGMP → PKG yolu MLCP'yi aktive ederek miyozini defosforile eder ve damar düz kasında güçlü gevşeme (vazodilatasyon) sağlar.`
+  },
+
+  // --- ÜNİTE 6: Kanın Görevleri...pptx (11 soru) ---
+  {
+    id: 56, unitId: `u6`, type: `Klinik Senaryo`,
+    stem: `Karaciğer yetmezliği veya ağır protein yetersizliği nedeniyle plazma albümin düzeyi ciddi şekilde düşen bir hastada ayak bileklerinde ve karın boşluğunda sıvı birikmesi (ödem) görülmesinin fizyolojik nedeni nedir?`,
+    options: [
+      `Plazma kolloid ozmotik (onkotik) basıncının düşmesi sonucu sıvının damar içinde tutulamayıp interstisyel aralığa sızması`,
+      `Hematokritin %80'e yükselmesi`,
+      `Transferrin artışının damar duvarını yırtması`,
+      `Anti-A antikorlarının eritrositleri parçalaması`
+    ],
+    correct: 0,
+    explanation: `Plazma onkotik basıncının büyük kısmını albümin oluşturur. Albümin düşünce suyu damara geri çeken kuvvet azalır, net filtrasyon artar ve dokular arası sıvı birikir (ödem).`
+  },
+  {
+    id: 57, unitId: `u6`, type: `Mekanizma`,
+    stem: `Vücuttaki demir metabolizmasıyla ilgili aşağıdaki ifadelerden hangisi doğrudur?`,
+    options: [
+      `Demirin tamamı idrarla atılır ve hiç geri kazanılmaz`,
+      `Kanda demiri transferrin proteini taşır; demirin çoğu yıkılan eritrositlerden geri kazanılıp kemik iliğinde hemoglobin yapımında kullanılır veya depolanır`,
+      `Demir kanda albümine kovalent bağlı olarak taşınır`,
+      `Demir yalnızca trombosit üretimi için gereklidir`
+    ],
+    correct: 1,
+    explanation: `Makrofajlar yaşlı eritrositleri parçaladığında açığa çıkan demir büyük oranda geri dönüştürülür; kanda transferrin ile kemik iliğine taşınır (Hb sentezi) veya ferritin olarak depolanır.`
+  },
+  {
+    id: 58, unitId: `u6`, type: `Kavram Analizi`,
+    stem: `Doğal ABO antikorları kuralına göre B kan grubuna sahip bir bireyin eritrosit antijeni ve plazma antikoru aşağıdakilerden hangisidir?`,
+    options: [
+      `B antijeni ve plazmada anti-B antikoru`,
+      `B antijeni ve plazmada anti-A antikoru`,
+      `A antijeni ve plazmada anti-B antikoru`,
+      `Antijen yok ve plazmada antikor yok`
+    ],
+    correct: 1,
+    explanation: `Kişinin eritrositinde olmayan antijene karşı plazmada doğal antikor (IgM) bulunur: B grubunda B antijeni vardır, A antijeni olmadığı için anti-A bulunur.`
+  },
+  {
+    id: 59, unitId: `u6`, type: `Klinik Senaryo`,
+    stem: `A kan grubuna sahip bir alıcıya yanlışlıkla B kan grubundan tam kan transfüzyonu yapılırsa ilk gelişecek yıkım mekanizması nedir?`,
+    options: [
+      `Alıcının plazmasındaki doğal anti-B antikorları, vericinin B antijeni taşıyan eritrositlerini aglütine eder ve komplemanla hemolize yol açar`,
+      `Alıcının A antijenleri trombositlere dönüşür`,
+      `Vericinin lökositleri alıcının albüminini sindirir`,
+      `Rh faktörü olmadığı için hiçbir reaksiyon olmaz`
+    ],
+    correct: 0,
+    explanation: `A grubundaki alıcının plazmasında yüksek miktarda anti-B vardır; verilen B grubu eritrositler damar içinde kümelenir (aglütinasyon) ve parçalanır (akut hemolitik transfüzyon reaksiyonu).`
+  },
+  {
+    id: 60, unitId: `u6`, type: `Karşılaştırma`,
+    stem: `Kan plazması ile serum arasındaki temel fark aşağıdakilerden hangisidir?`,
+    options: [
+      `Plazmada eritrositler bulunur, serumda bulunmaz`,
+      `Plazma pıhtılaşma faktörlerini (fibrinojen dahil) içerirken; serum kan pıhtılaştıktan sonra fibrinojen ve pıhtılaşma faktörleri tüketilmiş sıvı kısımdır`,
+      `Serumda elektrolit yoktur`,
+      `Plazma yalnızca lenf damarlarında bulunur`
+    ],
+    correct: 1,
+    explanation: `Antikoagülanlı kan santrifüj edilirse üstte fibrinojenli "plazma" elde edilir; antikoagülansız kan pıhtılaştırılıp santrifüj edilirse fibrinojeni pıhtıda harcanmış "serum" kalır.`
+  },
+  {
+    id: 61, unitId: `u6`, type: `Neden-Sonuç`,
+    stem: `Yüksek rakıma çıkan bir kişide atmosferdeki oksijen basıncının düşmesi nedeniyle dokulara giden O₂ azaldığında böbrekler hangi yanıtı üretir?`,
+    options: [
+      `Böbreklerden Eritropoietin (EPO) salınımı artar, kemik iliği eritrosit üretimini hızlandırır ve hematokrit yükselir`,
+      `Böbrekler tüm albümini idrarla atar`,
+      `Trombositler eritrosite dönüşür`,
+      `Transferrin üretimi tamamen durdurulur`
+    ],
+    correct: 0,
+    explanation: `Doku hipoksisi böbrek peritübüler hücrelerinden EPO salgılanmasını uyarır; EPO kemik iliğindeki eritroblastları çoğaltarak O₂ taşıma kapasitesini artırır.`
+  },
+  {
+    id: 62, unitId: `u6`, type: `Klinik Senaryo`,
+    stem: `Rh(-) bir annenin ilk gebeliğinde Rh(+) bir bebek dünyaya getirmesinin ardından doğumda koruyucu anti-D (RhoGAM) yapılmazsa, ikinci Rh(+) gebelikte ne riski doğar?`,
+    options: [
+      `İlk doğumda anne kanına karışan fetal Rh(+) eritrositlere karşı annenin ürettiği IgG tipi anti-D antikorları plasentayı geçerek ikinci fetüsün eritrositlerini parçalar (eritroblastozis fetalis)`,
+      `Anne kanı AB grubuna dönüşür`,
+      `İkinci bebekte yalnızca lökosit sayısı artar`,
+      `Hiçbir risk doğmaz çünkü Rh antikorları plasentayı geçemez`
+    ],
+    correct: 0,
+    explanation: `ABO antikorları genellikle IgM olup plasentayı geçemezken, Rh duyarlanmasıyla oluşan anti-D antikorları IgG yapısındadır ve plasentadan fetüse geçip hemolitik hastalığa yol açabilir.`
+  },
+  {
+    id: 63, unitId: `u6`, type: `Kavram Analizi`,
+    stem: `Sağlıklı bir yetişkinde kanın şekilli elemanlarının (özellikle eritrositlerin) toplam kan hacmine oranına ne denir ve normal değeri yaklaşık yüzde kaçtır?`,
+    options: [
+      `Hemostaz — %10`,
+      `Hematokrit — ~%40–45`,
+      `Onkotik fraksiyon — %70`,
+      `Viskozite indeksi — %5`
+    ],
+    correct: 1,
+    explanation: `Santrifüj edilen kanda altta çöken şekilli elemanlar hacmin yaklaşık %45'ini (hematokrit), üstteki plazma ise %55'ini oluşturur.`
+  },
+  {
+    id: 64, unitId: `u6`, type: `Neden-Sonuç`,
+    stem: `Aşırı dehidratasyon (su kaybı) gelişen bir hastada plazma hacmi azalırsa kanın fiziksel özelliklerinden viskozitesi ve hematokrit değeri nasıl değişir?`,
+    options: [
+      `Hem hematokrit oranı hem kan viskozitesi yükselir, kalbin kanı pompalaması zorlaşır`,
+      `Hematokrit %10'a düşer, kan su gibi akışkanlaşır`,
+      `Viskozite sıfıra iner`,
+      `Yalnızca plazma pH'sı değişir`
+    ],
+    correct: 0,
+    explanation: `Plazma suyu azaldığında sabit kalan eritrositlerin toplam hacme oranı (hematokrit) görece yükselir; eritrosit yoğunluğu arttığı için kanın akmaya karşı direnci (viskozite) belirgin biçimde artar.`
+  },
+  {
+    id: 65, unitId: `u6`, type: `Mekanizma`,
+    stem: `Eritrositlerin memelilerde olgunlaşırken çekirdeklerini ve mitokondrilerini kaybetmesinin fizyolojik avantajı nedir?`,
+    options: [
+      `Bikonkav disk şekliyle yüzey alanını maksimize etmek, daha fazla hemoglobin taşımak ve taşıdığı O₂'yi kendi metabolizmasında tüketmemek`,
+      `Hızla bölünerek kanda çoğalabilmek`,
+      `Doğrudan protein sentezleyip salgılamak`,
+      `Kemik iliğinden çıkmadan antikor üretmek`
+    ],
+    correct: 0,
+    explanation: `Mitokondrisi olmayan eritrosit enerjiyi anaerobik glikolizden elde eder; böylece akciğerden dokulara taşıdığı oksijeni kendi tüketmez. Bikonkav şekil ise gaz difüzyon mesafesini kısaltır.`
+  },
+  {
+    id: 66, unitId: `u6`, type: `Karşılaştırma`,
+    stem: `O grubu eritrositlerin neden "genel eritrosit vericisi", AB grubu bireylerin ise neden "genel eritrosit alıcısı" kabul edildiğini en doğru açıklayan ifade hangisidir?`,
+    options: [
+      `O eritrositlerinde A veya B yüzey antijeni yoktur (alıcı antikorları bağlanamaz); AB plazmasında ise anti-A veya anti-B antikoru yoktur`,
+      `O grubunda hem A hem B antijeni vardır`,
+      `AB grubu tüm antijenleri yok eden enzim taşır`,
+      `O grubu kanın pH'sı daha yüksektir`
+    ],
+    correct: 0,
+    explanation: `Verilen eritrositte antijen yoksa (O grubu) alıcı plazmasındaki antikorlar saldıramaz. Alıcıda hiç antikor yoksa (AB grubu) verilen A, B veya O eritrositlerine saldırmaz.`
+  },
+
+  // --- ÜNİTE 7: KALP .pptx (11 soru) ---
+  {
+    id: 67, unitId: `u7`, type: `Mekanizma`,
+    stem: `Kalpteki elektriksel uyarının normal yayılım sırası aşağıdakilerden hangisinde doğru verilmiştir?`,
+    options: [
+      `AV düğüm → SA düğüm → Purkinje → His demeti`,
+      `SA düğüm → Atriyumlar / internodal yollar → AV düğüm → His demeti → Demet dalları → Purkinje lifleri`,
+      `Purkinje lifleri → His demeti → AV düğüm → SA düğüm`,
+      `SA düğüm → Doğrudan Purkinje lifleri → AV düğüm`
+    ],
+    correct: 1,
+    explanation: `Uyarı SA düğümde başlar, atriyumları uyarır, AV düğümde geciktikten sonra atriyum-ventrikül arasındaki tek iletim yolu olan His demetine, ardından dallara ve Purkinje liflerine geçer.`
+  },
+  {
+    id: 68, unitId: `u7`, type: `Neden-Sonuç`,
+    stem: `AV düğümde uyarının yaklaşık 0.1 saniye geciktirilmesinin (yavaşlatılmasının) kalbin pompa verimliliği açısından temel amacı nedir?`,
+    options: [
+      `Ventriküller kasılmadan önce atriyumların kasılmasını tamamlayıp kanı ventriküllere boşaltmasına zaman tanımak`,
+      `Semilunar kapakların ters açılmasını sağlamak`,
+      `Koroner arterleri sistolde açık tutmak`,
+      `Purkinje liflerinin dinlenim potansiyelini düşürmek`
+    ],
+    correct: 0,
+    explanation: `Atriyum ve ventrikül aynı anda kasılsaydı atriyumlar kanı ventriküllere boşaltamazdı; AV düğümdeki fizyolojik gecikme pompa senkronizasyonunu sağlar.`
+  },
+  {
+    id: 69, unitId: `u7`, type: `Karşılaştırma`,
+    stem: `Büyük (sistemik) dolaşım ile küçük (pulmoner) dolaşım karşılaştırıldığında aşağıdakilerden hangisi doğrudur?`,
+    options: [
+      `Pulmoner dolaşımda basınç yüksektir ve sol ventrikül tarafından pompalanır`,
+      `Sağ ventrikül düşük dirençli pulmoner dolaşıma (~25/8 mmHg), sol ventrikül yüksek dirençli sistemik dolaşıma (~120/80 mmHg) kan pompalar; her iki ventrikülün dakikadaki atım hacmi eşittir`,
+      `Sistemik dolaşımda atardamarlar oksijensiz kan taşır`,
+      `Sol ventrikülün atım hacmi sağ ventrikülden daima iki kat fazladır`
+    ],
+    correct: 1,
+    explanation: `Sağ ve sol kalp seri bağlı olduğu için birim zamanda aynı kan hacmini (kalp debisi) pompalarlar; ancak sistemik direnç çok yüksek olduğu için sol ventrikül çok daha yüksek basınç üretir ve kası daha kalındır.`
+  },
+  {
+    id: 70, unitId: `u7`, type: `Neden-Sonuç`,
+    stem: `Sol ventrikül miyokardının koroner kan akımının büyük bölümü neden sistolde değil DİYASTOLDE gerçekleşir?`,
+    options: [
+      `Sistolde aort kapağı koroner ostiyumları tamamen tıkadığı için`,
+      `Sistol sırasında güçlü kasılan sol ventrikül miyokardı duvar içi koroner damarları sıkıştırıp kapattığı için`,
+      `Diyastolde aort basıncı 200 mmHg'ye çıktığı için`,
+      `Koroner venler yalnızca sistolde çalıştığı için`
+    ],
+    correct: 1,
+    explanation: `Sol ventrikül sistol basıncı aort basıncına eşitlendiğinden kas içi damarlar yüksek doku basıncıyla ezilir; ventrikül gevşediğinde (diyastol) damarlar açılır ve aortun diyastolik basıncı kanı miyokarda iter.`
+  },
+  {
+    id: 71, unitId: `u7`, type: `Kavram Analizi`,
+    stem: `Atriyumlarla ventriküller arasında fibröz halka bulunduğundan, normal bir kalpte elektriksel uyarının atriyumdan ventriküle geçebildiği tek anatomik yapı hangisidir?`,
+    options: [
+      `Mitral kapak korda tendineası`,
+      `AV düğüm ve devamındaki His demeti`,
+      `Koroner sinüs`,
+      `Perikardiyal boşluk`
+    ],
+    correct: 1,
+    explanation: `Fibröz iskelet elektriksel bir yalıtkan görevi görür; böylece uyarının rastgele değil yalnızca AV düğüm – His demeti üzerinden kontrollü geçişi garantilenir.`
+  },
+  {
+    id: 72, unitId: `u7`, type: `Klinik Senaryo`,
+    stem: `Bir hastada SA düğüm tamamen işlevini yitirirse (hasta sinüs sendromu), kalp tamamen durmak yerine neden dakikada yaklaşık 45–50 atımla çalışmaya devam eder?`,
+    options: [
+      `AV düğüm (ve altındaki ileti odakları) gizli (latent) pacemaker özelliğiyle devraldığı için`,
+      `Purkinje lifleri sempatik sinire dönüştüğü için`,
+      `Sol atriyum mekanik olarak kendini uyardığı için`,
+      `Aort kapağı ritim ürettiği için`
+    ],
+    correct: 0,
+    explanation: `SA düğüm en hızlı olduğu için diğer odakları baskılar (overdrive suppression). SA düğüm susarsa bir sonraki en hızlı odak olan AV düğüm (40–60/dk) kalbi çalıştırır.`
+  },
+  {
+    id: 73, unitId: `u7`, type: `Mekanizma`,
+    stem: `Purkinje liflerinin ileti hızının ileti sistemindeki en yüksek değere (~4 m/sn) sahip olmasının işlevsel avantajı nedir?`,
+    options: [
+      `Ventrikül kasının tüm bölgelerinin neredeyse aynı anda uyarılıp kanı etkin biçimde yukarı (aort ve pulmonere) fırlatmasını sağlamak`,
+      `Atriyumların gevşemesini geciktirmek`,
+      `AV düğümdeki gecikmeyi artırmak`,
+      `Sistol süresini 5 katına çıkarmak`
+    ],
+    correct: 0,
+    explanation: `Purkinje ağı uyarıyı endokard yüzeyine ve ventrikül apeksine anında dağıtarak senkronize ve güçlü bir pompa kasılması sağlar.`
+  },
+  {
+    id: 74, unitId: `u7`, type: `Kavram Analizi`,
+    stem: `Kalp duvarının katmanları içten dışa doğru hangi sırayla dizilir ve kasılma işini esas olarak hangi katman yapar?`,
+    options: [
+      `Epikard – Miyokard – Endokard; işi epikard yapar`,
+      `Endokard – Miyokard – Epikard; pompa gücünü kalın kas tabakası olan miyokard üretir`,
+      `Perikard – Endokard – Miyokard; işi perikard yapar`,
+      `Endotel – Adventisya – İntima`
+    ],
+    correct: 1,
+    explanation: `Endokard boşlukları örten iç tabaka, miyokard kasılan orta kas tabakası, epikard ise dış yüzeyi saran visseral perikard katmanıdır.`
+  },
+  {
+    id: 75, unitId: `u7`, type: `Mekanizma`,
+    stem: `Triküspit ve mitral (AV) kapaklara bağlı olan korda tendinea ve papiller kasların temel görevi nedir?`,
+    options: [
+      `Kapakları aktif olarak çekip açmak`,
+      `Ventrikül sistolü sırasında yüksek basınçla AV kapak yaprakçıklarının atriyum içine doğru ters dönmesini (prolapsus) önlemek`,
+      `Semilunar kapaklara kan taşımak`,
+      `SA düğüme uyarı iletmek`
+    ],
+    correct: 1,
+    explanation: `Papiller kaslar ventrikülle birlikte kasılıp korda tendineaları gererek kapakların paraşüt gibi ters dönüp atriyuma kan kaçırmasını engeller.`
+  },
+  {
+    id: 76, unitId: `u7`, type: `Klinik Senaryo`,
+    stem: `Tam (3. derece) AV blok gelişen bir hastada atriyumlar dakikada 80 hızla atarken ventriküllerin 35 hızla kendi başına atmasının nedeni nedir?`,
+    options: [
+      `His demeti düzeyinde ileti kesildiği için atriyumları SA düğüm (80/dk), ventrikülleri ise kendi alt odağı (Purkinje/ventriküler kaçış ritmi, ~35/dk) yönetmektedir`,
+      `SA düğüm ikiye bölünmüştür`,
+      `Mitral kapak kireçlenmiştir`,
+      `Koroner venler tıkanmıştır`
+    ],
+    correct: 0,
+    explanation: `Tam blokta atriyumlardan gelen uyarılar ventriküllere hiç geçemez; atriyum ve ventrikül birbirinden tamamen bağımsız (AV disosiyasyon) farklı pacemaker hızlarıyla çalışır.`
+  },
+  {
+    id: 77, unitId: `u7`, type: `Karşılaştırma`,
+    stem: `Sol atriyum ile sol ventrikül arasındaki kapak (I) ve sağ ventrikül ile pulmoner arter arasındaki kapak (II) aşağıdakilerden hangisidir?`,
+    options: [
+      `I: Triküspit · II: Aort`,
+      `I: Mitral (biküspit) · II: Pulmoner semilunar`,
+      `I: Pulmoner · II: Mitral`,
+      `I: Aort · II: Triküspit`
+    ],
+    correct: 1,
+    explanation: `Sağ taraftaki AV kapak triküspit, sol taraftaki AV kapak mitraldir. Sağ ventrikül çıkışında pulmoner semilunar, sol ventrikül çıkışında aort semilunar kapağı bulunur.`
+  },
+
+  // --- ÜNİTE 8: KALP 2.pptx (11 soru) ---
+  {
+    id: 78, unitId: `u8`, type: `Mekanizma`,
+    stem: `Kardiyak siklusta "izovolumetrik kasılma" evresi hangi olayla başlar, hangi olayla biter?`,
+    options: [
+      `AV kapakların kapanmasıyla (S1) başlar, ventrikül basıncı aort/pulmoner basıncı aşıp semilunar kapakları açınca biter`,
+      `Semilunar kapakların kapanmasıyla (S2) başlar, AV kapaklar açılınca biter`,
+      `Atriyal sistolle başlar, P dalgasıyla biter`,
+      `Hızlı doluşla başlar, S1 ile biter`
+    ],
+    correct: 0,
+    explanation: `Ventrikül basıncı atriyumları geçtiği anda AV kapaklar kapanır (S1) ancak basınç henüz aorttan küçük olduğu için semilunar kapaklar da kapalıdır; hacim sabitken basınç hızla yükselir.`
+  },
+  {
+    id: 79, unitId: `u8`, type: `Kavram Analizi`,
+    stem: `Normal dinlenim koşullarında kalbin birinci (S1) ve ikinci (S2) kalp seslerini oluşturan mekanik olaylar sırasıyla nelerdir?`,
+    options: [
+      `S1: Semilunar kapakların açılması · S2: Atriyal sistol`,
+      `S1: AV (mitral ve triküspit) kapakların kapanması · S2: Semilunar (aort ve pulmoner) kapakların kapanması`,
+      `S1: Hızlı doluş · S2: AV kapakların açılması`,
+      `S1: Koroner akım · S2: Purkinje depolarizasyonu`
+    ],
+    correct: 1,
+    explanation: `Kalp sesleri kapakların açılmasından değil, kapanmasından doğan kan türbülansı ve duvar titreşimiyle oluşur: S1 sistol başında AV kapanması, S2 diyastol başında semilunar kapanmasıdır.`
+  },
+  {
+    id: 80, unitId: `u8`, type: `Neden-Sonuç`,
+    stem: `Frank-Starling yasasına göre, egzersiz sırasında bacak kaslarının venöz dönüşü artırmasıyla sol ventrikülün diyastol sonu hacmi (ön yük / preload) yükselirse atım hacmine ne olur?`,
+    options: [
+      `Ventrikül kası daha fazla gerildiği için aktin-miyozin örtüşmesi optimuma yaklaşır, kasılma gücü ve atım hacmi artar`,
+      `Kalp aşırı gerilip atım hacmini sıfırlar`,
+      `Art yük yükseldiği için atım hacmi düşer`,
+      `Atriyal sistol iptal olur`
+    ],
+    correct: 0,
+    explanation: `Frank-Starling mekanizması kalbin "gelen kan kadarını ileri pompalamasını" sağlayan intrinsik bir özelliktir; artan ön yük sarkomer boyunu optimize ederek atım hacmini artırır.`
+  },
+  {
+    id: 81, unitId: `u8`, type: `Klinik Senaryo`,
+    stem: `Şiddetli hipertansiyonu olan bir hastada aort basıncı 180/110 mmHg'ye yükseldiğinde sol ventrikül hangi yükün artması nedeniyle daha fazla zorlanır ve atım hacmi düşme eğilimine girer?`,
+    options: [
+      `Ön yük (preload)`,
+      `Art yük (afterload)`,
+      `Plazma onkotik yükü`,
+      `Pulmoner venöz dönüş`
+    ],
+    correct: 1,
+    explanation: `Art yük, ventrikülün kanı fırlatabilmek için yenmek zorunda olduğu basınç/dirençtir (aort basıncı ve TPR). Art yük yükselirse ejeksiyon azalır.`
+  },
+  {
+    id: 82, unitId: `u8`, type: `Mekanizma`,
+    stem: `Arteriyel kan basıncını oluşturan üç temel fiziksel/fizyolojik etken aşağıdakilerden hangisidir?`,
+    options: [
+      `Sol ventrikülün pompalama gücü, arter duvarlarının elastikiyeti ve periferik damar direnci`,
+      `Yalnızca plazma glikozu, albümin ve hematokrit`,
+      `Sağ atriyum basıncı, lenf akımı ve bronş çapı`,
+      `Beyin omurilik sıvısı basıncı, solunum hızı ve dalak hacmi`
+    ],
+    correct: 0,
+    explanation: `Kalp kanı arterlere iter (pompalama gücü), elastik arterler sistolde genişleyip kanı geçici depolar (diyastolik basıncı korur), periferik arteriol direnci ise kanın çıkışını sınırlar.`
+  },
+  {
+    id: 83, unitId: `u8`, type: `Klinik Senaryo`,
+    stem: `Yatar pozisyondan hızla ayağa kalkan bir kişide yerçekimi nedeniyle bacaklarda kan göllenince venöz dönüş ve arteriyel kan basıncı anlık düşer. Baroreseptör refleksi basıncı saniyeler içinde nasıl düzeltir?`,
+    options: [
+      `Baroreseptör ateşleme sıklığı azalır → beyin sapı sempatik çıkışı artırıp parasempatik çıkışı azaltır → kalp hızı, kontraktilite ve vazokonstriksiyon artar`,
+      `Baroreseptör ateşlemesi artar → vagus uyarılır → kalp yavaşlar`,
+      `Böbrekler saniyeler içinde yeni eritrosit üretir`,
+      `Diyastolik doluş süresi 10 kat uzatılır`
+    ],
+    correct: 0,
+    explanation: `Basınç düşünce karotis/aort baroreseptörlerinin gerimi azalır ve beyin sapına giden inhibitör sinyal kesilir; bunun üzerine sempatik sistem aktive olarak kalp debisini ve periferik direnci yükseltir.`
+  },
+  {
+    id: 84, unitId: `u8`, type: `Kavram Analizi`,
+    stem: `Kalp hızı dakikada 75 atım, diyastol sonu hacmi (EDV) 120 mL ve sistol sonu hacmi (ESV) 50 mL olan bir kişinin atım hacmi (SV) ve kalp debisi (CO) kaçtır?`,
+    options: [
+      `SV = 170 mL · CO = 12.75 L/dk`,
+      `SV = 70 mL · CO = 5.25 L/dk`,
+      `SV = 50 mL · CO = 3.75 L/dk`,
+      `SV = 120 mL · CO = 9.00 L/dk`
+    ],
+    correct: 1,
+    explanation: `SV = EDV - ESV = 120 - 50 = 70 mL. Kalp debisi CO = HR × SV = 75 × 70 = 5250 mL/dk = 5.25 L/dk.`
+  },
+  {
+    id: 85, unitId: `u8`, type: `Karşılaştırma`,
+    stem: `Ventrikülün diyastolde kanla dolmasının yaklaşık %80'i ne zaman ve nasıl gerçekleşir?`,
+    options: [
+      `Tamamen atriyal sistol sırasında aktif pompalama ile`,
+      `AV kapaklar açıldıktan hemen sonra hızlı ve yavaş pasif doluş fazlarında`,
+      `İzovolumetrik kasılma sırasında`,
+      `Semilunar kapaklar açıldığında`
+    ],
+    correct: 1,
+    explanation: `Atriyal sistol dinlenimde doluşun yalnızca son ~%20'sini sağlar; doluşun yaklaşık %80'i atriyum-ventrikül basınç farkıyla pasif olarak gerçekleşir.`
+  },
+  {
+    id: 86, unitId: `u8`, type: `Neden-Sonuç`,
+    stem: `Yaşlanmayla birlikte büyük arterlerin (özellikle aortun) elastikiyeti azalır ve duvarları sertleşirse (arteriyoskleroz) nabız basıncına (Sistolik - Diyastolik basınç) ne olur?`,
+    options: [
+      `Arterler sistolde esneyip enerji depolayamadığı için sistolik basınç yükselir, diyastolik basınç düşer ve nabız basıncı GENİŞLER`,
+      `Sistolik ve diyastolik basınç birbirine eşitlenir`,
+      `Nabız basıncı sıfıra düşer`,
+      `Yalnızca venöz basınç yükselir`
+    ],
+    correct: 0,
+    explanation: `Sağlıklı elastik aort sistolde kanın bir kısmını depolayarak sistolik piki yumuşatır ve diyastolde geri iterek diyastolik basıncı yüksek tutar; sertleşen aortta bu tamponlama kaybolur.`
+  },
+  {
+    id: 87, unitId: `u8`, type: `Kavram Analizi`,
+    stem: `Normal bir EKG kaydında P dalgası, QRS kompleksi ve T dalgası sırasıyla kalpteki hangi elektriksel olayları gösterir?`,
+    options: [
+      `P: Ventrikül gevşemesi · QRS: Atriyal kasılma · T: SA uyarısı`,
+      `P: Atriyal depolarizasyon · QRS: Ventriküler depolarizasyon · T: Ventriküler repolarizasyon`,
+      `P: Kapak kapanması · QRS: Koroner akım · T: AV gecikme`,
+      `P: S1 sesi · QRS: S2 sesi · T: Ejeksiyon`
+    ],
+    correct: 1,
+    explanation: `P dalgası atriyum depolarizasyonunu, QRS kompleksi ventrikül depolarizasyonunu (atriyal repolarizasyonu maskeler), T dalgası ise ventrikül repolarizasyonunu yansıtır.`
+  },
+  {
+    id: 88, unitId: `u8`, type: `Mekanizma`,
+    stem: `Sempatik sinir sisteminin kalp kasındaki β1 reseptörlerini uyarması ile artan cAMP, kontraktiliteyi (pozitif inotropi) hücresel düzeyde nasıl artırır?`,
+    options: [
+      `L-tipi Ca²⁺ kanallarını açarak hücre içine daha fazla Ca²⁺ girişini sağlar ve SERCA'yı hızlandırarak gevşemeyi de kolaylaştırır`,
+      `Troponin sayısını azaltır`,
+      `AV düğüm gecikmesini 1 saniyeye çıkarır`,
+      `Na⁺/K⁺ pompasını tamamen kapatır`
+    ],
+    correct: 0,
+    explanation: `Artan Ca²⁺ girişi SR'den daha fazla Ca²⁺ salınmasını (Ca²⁺ ile tetiklenen Ca²⁺ salınımı) sağlar; böylece aynı ön yükte bile daha güçlü kasılma (pozitif inotropi) elde edilir.`
+  },
+
+  // --- ÜNİTE 9: DUYU-1.pptx (11 soru) ---
+  {
+    id: 89, unitId: `u9`, type: `Mekanizma`,
+    stem: `Mekanoreseptörler (örneğin derideki dokunma/basınç reseptörleri ve işitmedeki tüylü hücreler) fiziksel bir uyarıyı sinir sistemine nasıl bildirir?`,
+    options: [
+      `Reseptör yapısındaki fiziksel deformasyon iyon kanallarını açarak elektriksel bir reseptör potansiyeline dönüşür`,
+      `Uyaran doğrudan foton yayarak beyne ulaşır`,
+      `Reseptör nörotransmitteri yok ederek aksiyon potansiyelini durdurur`,
+      `Mekanik baskı miyelin kılıfını eritir`
+    ],
+    correct: 0,
+    explanation: `Duysal transdüksiyonun özü budur: mekanik gerilme/deformasyon zar kanallarını açar, iyon akışı zar potansiyelini değiştirir ve yeterli eşik aşılırsa afferent nöronda AP tetiklenir.`
+  },
+  {
+    id: 90, unitId: `u9`, type: `Karşılaştırma`,
+    stem: `Arka kordon – medial lemniskus yolu ile anterolateral sistemin omurilikteki seyri ve çaprazlaşma (dekussasyon) yeri karşılaştırıldığında hangisi doğrudur?`,
+    options: [
+      `Arka kordon yolu omurilikte aynı tarafta yükselip MEDULLADA çaprazlar; anterolateral sistem ise omurilik arka boynuzunda sinaps yapıp OMURİLİKTE (ön beyaz komissür) çaprazlar`,
+      `Her iki yol da omurilikte hemen çaprazlar`,
+      `Her iki yol da yalnızca talamusta çaprazlar`,
+      `Arka kordon ağrı taşır ve omurilikte çaprazlar`
+    ],
+    correct: 0,
+    explanation: `Bu anatomik ayrım klinik lokalizasyonun temelidir: arka kordon medullaya kadar aynı tarafta kalırken, ağrı-ısı taşıyan anterolateral sistem girdiği segment seviyesinde omurilikte karşıya geçer.`
+  },
+  {
+    id: 91, unitId: `u9`, type: `Klinik Senaryo`,
+    stem: `T10 omurilik seviyesinin yalnızca SAĞ yarısını kesen bir yaralanmada (Brown-Séquard sendromu), lezyonun altında hangi tarafta hangi duyu kaybı beklenir?`,
+    options: [
+      `Sağ bacakta ince dokunma, titreşim ve konum duyusu kaybı; sol bacakta ağrı ve sıcaklık duyusu kaybı`,
+      `Her iki bacakta tüm duyuların tam kaybı`,
+      `Sağ bacakta ağrı kaybı, sol bacakta titreşim kaybı`,
+      `Yalnızca yüz bölgesinde his kaybı`
+    ],
+    correct: 0,
+    explanation: `Sağ taraftaki arka kordon lifleri henüz çaprazlamadığı için sağ bacağın titreşim/konum duyusu sağda gider. Sol bacağın ağrı/ısı lifleri ise omurilikte çaprazlayıp sağ anterolateral yoldan yükseldiği için sol bacakta ağrı/ısı kaybı olur.`
+  },
+  {
+    id: 92, unitId: `u9`, type: `Kavram Analizi`,
+    stem: `Aşağıdaki duyu gruplarından hangisi Arka Kordon – Medial Lemniskus yoluyla talamus ve primer somatosensoriyel kortekse (S1) taşınır?`,
+    options: [
+      `Ağrı, kaşıntı ve sıcaklık`,
+      `İnce dokunma (iki nokta ayrımı), titreşim ve eklem konum (propriosepsiyon) duyusu`,
+      `Yalnızca kaba dokunma ve gıdıklanma`,
+      `Visseral organ ağrıları`
+    ],
+    correct: 1,
+    explanation: `Yüksek hassasiyetli ve hızlı lokalizasyon gerektiren ince dokunma, titreşim ve propriosepsiyon kalın miyelinli liflerle arka kordon yolundan gider.`
+  },
+  {
+    id: 93, unitId: `u9`, type: `Karşılaştırma`,
+    stem: `Sabit bir uyaran uzun süre devam ettiğinde hızla ateşlemeyi kesen fazik reseptörlere (örn. Pacini cisimciği) karşın, uyaran sürdükçe ateşlemeye devam eden tonik reseptörlere en önemli örnek hangisidir?`,
+    options: [
+      `Nosiseptörler (ağrı reseptörleri) ve kas iğcikleri`,
+      `Yalnızca kıl kökü reseptörleri`,
+      `Koku reseptörleri`,
+      `Meissner cisimcikleri`
+    ],
+    correct: 0,
+    explanation: `Vücut sürekli pozisyon bilgisini (kas iğciği/eklem) ve doku hasarı uyarısını (ağrı) unutmamalıdır; bu nedenle nosiseptörler ve proprioseptörler yavaş adapte olan tonik reseptörlerdir.`
+  },
+  {
+    id: 94, unitId: `u9`, type: `Neden-Sonuç`,
+    stem: `Gömleğimizi giydikten birkaç dakika sonra kumaşın derimize temasını hissetmeyi bırakmamızın nedeni nedir?`,
+    options: [
+      `Dokunma mekanoreseptörlerinin bir kısmının hızlı adapte olarak (fazik yanıt) sabit basınçta ateşlemeyi azaltması/durdurması`,
+      `Kumaşın deriden elektrik yalıtımı yapması`,
+      `Omurilik arka kordonunun geçici olarak tıkanması`,
+      `Talamusun tüm afferent yolları kesmesi`
+    ],
+    correct: 0,
+    explanation: `Hızlı adapte olan dokunma reseptörleri yalnızca uyaran başlangıcındaki ve sonundaki değişime yanıt verir; sabit temas sırasında beyin gereksiz bilgiyle boğulmaz.`
+  },
+  {
+    id: 95, unitId: `u9`, type: `Kavram Analizi`,
+    stem: `Bir uyaranın şiddetinin artması (örneğin deriye daha sert bastırılması) sinir sistemine nasıl kodlanır?`,
+    options: [
+      `Her bir aksiyon potansiyelinin genliği +30 mV'tan +100 mV'a büyütülerek`,
+      `Afferent nöronda aksiyon potansiyeli frekansının artması (frekans kodlaması) ve komşu daha fazla reseptörün devreye girmesiyle (popülasyon kodlaması)`,
+      `Sinaptik yarıktaki nörotransmitter tipinin değiştirilmesiyle`,
+      `Talamustan omuriliğe ters sinyal gönderilmesiyle`
+    ],
+    correct: 1,
+    explanation: `Aksiyon potansiyeli "ya hep ya hiç" olduğu için genliği değişmez; uyaran şiddeti birim zamandaki ateşleme sıklığı ve uyarılan lif sayısı ile kodlanır.`
+  },
+  {
+    id: 96, unitId: `u9`, type: `Klinik Senaryo`,
+    stem: `Ağrıyan bir bölgeyi ovuşturduğumuzda ağrı hissinin hafiflemesini açıklayan "Kapı Kontrol Teorisi" hangi mekanizmaya dayanır?`,
+    options: [
+      `Ovuşturmanın aktive ettiği kalın miyelinli dokunma liflerinin (Aβ), omurilik arka boynuzunda ağrı taşıyan ince liflerin (C/Aδ) geçişini inhibitör ara nöronlarla baskılaması`,
+      `Ovuşturmanın nosiseptörleri fiziksel olarak kırması`,
+      `Arka kordonun anterolateral yola dönüşmesi`,
+      `Ovuşturmanın kan basıncını sıfırlaması`
+    ],
+    correct: 0,
+    explanation: `Hızlı ileten dokunma/basınç lifleri omurilikte inhibitör ara nöronları uyararak ağrı sinyallerinin üst merkezlere çıkış kapısını kısmen kapatır.`
+  },
+  {
+    id: 97, unitId: `u9`, type: `Mekanizma`,
+    stem: `Parmak uçlarında iki nokta ayrımı eşiğinin 2 mm gibi çok küçük, sırtta ise 40–50 mm gibi büyük olmasının temel nedeni nedir?`,
+    options: [
+      `Parmak uçlarında reseptör yoğunluğunun çok yüksek, reseptif alanların ise çok küçük olması; ayrıca S1 korteksindeki temsil alanının çok geniş olması`,
+      `Sırtta yalnızca ağrı reseptörlerinin bulunması`,
+      `Parmak uçlarındaki sinyallerin anterolateral yoldan gitmesi`,
+      `Sırt derisinde aksiyon potansiyeli hızının 0.1 m/sn olması`
+    ],
+    correct: 0,
+    explanation: `Küçük reseptif alan ve yüksek reseptör yoğunluğu (düşük konverjans), iki yakın noktanın ayrı ayrı ayırt edilmesini sağlar.`
+  },
+  {
+    id: 98, unitId: `u9`, type: `Neden-Sonuç`,
+    stem: `Elimizi sıcak bir sobaya değdirdiğimizde önce keskin, net lokalize bir "ilk ağrı", yarım saniye sonra ise yaygın, yakıcı bir "ikinci ağrı" hissetmemizin nedeni nedir?`,
+    options: [
+      `İlk ağrı hızlı miyelinli Aδ lifleriyle, ikinci ağrı ise yavaş miyelinsiz C lifleriyle taşındığı için`,
+      `İlk ağrı gözle, ikinci ağrı deriyle algılandığı için`,
+      `İlk ağrı talamusa, ikinci ağrı serebelluma gittiği için`,
+      `Aδ lifleri sıcaklığı, C lifleri soğuğu taşıdığı için`
+    ],
+    correct: 0,
+    explanation: `İnce miyelinli Aδ lifleri ~12–30 m/sn hızla hızlı-keskin ağrıyı taşırken, miyelinsiz C lifleri ~0.5–2 m/sn hızla yavaş-künt/yanıcı ağrıyı taşır.`
+  },
+  {
+    id: 99, unitId: `u9`, type: `Kavram Analizi`,
+    stem: `Özel duyular dahil neredeyse tüm duysal yolların primer kortekse ulaşmadan önce süzülüp aktarıldığı merkezi istasyon aşağıdakilerden hangisidir?`,
+    options: [
+      `Serebellum`,
+      `Talamus`,
+      `Korpus kallozum`,
+      `Medulla oblongata`
+    ],
+    correct: 1,
+    explanation: `Koku duyusu hariç somatosensoriyel, görme (LGN), işitme (MGC) ve tat duyularının tümü kortikal işlemlemeden önce talamusta sinaps yapar.`
+  },
+
+  // --- ÜNİTE 10: DUYU-2.pptx (11 soru) ---
+  {
+    id: 100, unitId: `u10`, type: `Mekanizma`,
+    stem: `Gözde ışığın retina üzerinde odaklanmasını sağlayan iki temel optik yapı aşağıdakilerden hangisidir?`,
+    options: [
+      `Kornea ve lens`,
+      `İris ve sklera`,
+      `Optik disk ve koroid`,
+      `Vitreus ve konjonktiva`
+    ],
+    correct: 0,
+    explanation: `Kornea ışığı ilk ve en güçlü şekilde kırar (sabit odaklama); lens ise siliyer kaslarla eğriliğini değiştirerek (akomodasyon) farklı mesafelerdeki görüntüyü retinaya odaklar.`
+  },
+  {
+    id: 101, unitId: `u10`, type: `Neden-Sonuç`,
+    stem: `Retinadaki fotoreseptör hücreler (basil ve koni) ışık fotonunu soğurduğunda zar potansiyellerinde diğer reseptörlerin tersine nasıl bir elektriksel değişim olur?`,
+    options: [
+      `cGMP düzeyi düşer, Na⁺ kanalları kapanır ve hücre HİPERPOLARİZE olur`,
+      `Na⁺ kanalları açılır ve aksiyon potansiyeli fırlar`,
+      `Cl⁻ dışarı atılarak depolarizasyon oluşur`,
+      `K⁺ kanalları tamamen kapanır`
+    ],
+    correct: 0,
+    explanation: `Fotoreseptörler karanlıkta cGMP aracılığıyla açık Na⁺ kanalları yüzünden depolarizedir (-40 mV). Işık rodopsini aktive edip cGMP'yi yıkınca kanallar kapanır ve hücre hiperpolarize (-70 mV) olup glutamat salınımını azaltır.`
+  },
+  {
+    id: 102, unitId: `u10`, type: `Kavram Analizi`,
+    stem: `İşitme bilgisini kortekse aktaran talamus çekirdeği ile temporal lobdaki primer işitme korteksi Brodmann alanı sırasıyla hangileridir?`,
+    options: [
+      `Lateral genikulat cisim — Brodmann 17`,
+      `Medial genikulat cisim — Brodmann 41 (ve komşu 42)`,
+      `Ventral posteromedial çekirdek — Brodmann 3,1,2`,
+      `Olfaktör bulbus — Brodmann 4`
+    ],
+    correct: 1,
+    explanation: `İşitme yolu beyin sapından sonra talamustaki Medial Genikulat Cisim (MGC) üzerinden temporal lobdaki primer işitme korteksine (Brodmann 41, komşu 42) ulaşır.`
+  },
+  {
+    id: 103, unitId: `u10`, type: `Karşılaştırma`,
+    stem: `Vestibüler sistemdeki yarım daire kanalları ile otolit organların (utrikulus ve sakkulus) algıladığı hareket tipleri arasındaki fark nedir?`,
+    options: [
+      `Yarım daire kanalları başın açısal (dönme) ivmelenmesini, utrikulus ve sakkulus ise doğrusal ivmelenmeyi ve yerçekimini algılar`,
+      `Yarım daire kanalları yalnızca sesi algılar`,
+      `Utrikulus açısal dönmeyi, yarım daire kanalları tatlı tadı algılar`,
+      `Her ikisi de yalnızca renk görüşünü düzenler`
+    ],
+    correct: 0,
+    explanation: `Üç düzlemde yerleşmiş yarım daire kanallarındaki endolenf akışı baş dönmesini (açısal ivme); otolit kristalleri taşıyan makulalar ise ileri-geri/yukarı-aşağı doğrusal ivmeyi ve başın eğimini (yerçekimi) algılar.`
+  },
+  {
+    id: 104, unitId: `u10`, type: `Klinik Senaryo`,
+    stem: `Başımızı sağa doğru hızla çevirdiğimizde yazıyı net okumaya devam edebilmemiz için gözlerin otomatik olarak sola dönmesini sağlayan sistem hangisidir?`,
+    options: [
+      `Vestibüler sistemin yönlendirdiği vestibülo-oküler refleks (bakışın sabit tutulması)`,
+      `Pupilla ışık refleksi`,
+      `Medial genikulat işitme refleksi`,
+      `Tat tomurcuğu afferent refleksi`
+    ],
+    correct: 0,
+    explanation: `Vestibüler sistem baş hareketi sırasında göz kaslarını anında ters yöne çevirerek görüntünün foveada sabit kalmasını sağlar.`
+  },
+  {
+    id: 105, unitId: `u10`, type: `Mekanizma`,
+    stem: `Tat tomurcuğu yapısında kimyasal uyaranı yakalayan ve sinir sistemine aktaran anatomik yönelim nasıldır?`,
+    options: [
+      `Reseptör hücrelerin apikal uzantıları (mikrovilluslar) tat poruna yönelir; bazal taraftaki afferent lifler kimyasal uyarının sinirsel iletimini sağlar`,
+      `Afferent lifler doğrudan tükürük içine uzanır`,
+      `Tat poru kas tabakasının en altında yer alır`,
+      `Koku molekülleri tat tomurcuğundan doğrudan oksipital kortex'e geçer`
+    ],
+    correct: 0,
+    explanation: `Tat tomurcuğu reseptörlerinin apikal ucu tükürükteki çözünmüş moleküllerle tat porunda temas eder; depolarize olan hücre bazal sinapsından tat sinir liflerini (CN VII, IX, X) uyarır.`
+  },
+  {
+    id: 106, unitId: `u10`, type: `Karşılaştırma`,
+    stem: `Retinadaki basil (rod) ve koni (cone) fotoreseptörleri karşılaştırıldığında aşağıdakilerden hangisi doğrudur?`,
+    options: [
+      `Basiller düşük ışıkta (gece/alacakaranlık) görmeyi sağlar ve renk ayırt etmez; koniler parlak ışıkta yüksek görme keskinliği ve renkli görme sağlar (foveada yoğunlaşmıştır)`,
+      `Koniler yalnızca siyah-beyaz görüşten sorumludur`,
+      `Basiller yalnızca fovea merkezinde bulunur`,
+      `Basiller parlak güneşte renkleri ayırır`
+    ],
+    correct: 0,
+    explanation: `Foveada yüksek keskinlik ve renk için koniler yoğunlaşmıştır; periferik retinada ise çok sayıda basil tek bir bipolar hücreye bağlanarak yüksek ışık duyarlılığı (gece görüşü) sunar.`
+  },
+  {
+    id: 107, unitId: `u10`, type: `Klinik Senaryo`,
+    stem: `Karanlık bir odadan parlak güneş ışığına çıkıldığında pupillanın hızla küçülmesi (miyozis) hangi mekanizmayla gözü korur?`,
+    options: [
+      `Parasempatik (CN III) uyarı ile irisin dairesel sfinkter kası kasılır ve retinaya giren ışık miktarı azaltılır`,
+      `Sempatik uyarı ile kornea kalınlaşır`,
+      `Lens düzleşerek ışığı dışarı yansıtır`,
+      `Optik sinir geçici olarak kapanır`
+    ],
+    correct: 0,
+    explanation: `İris gözün diyaframıdır; parlak ışıkta parasempatik uyarı sfinkter pupillayı kasar (miyozis), karanlıkta sempatik uyarı dilatatör kası kasar (midriyazis).`
+  },
+  {
+    id: 108, unitId: `u10`, type: `Mekanizma`,
+    stem: `İç kulaktaki Korti organında bulunan tüylü hücreler ses titreşimiyle büküldüğünde depolarizasyon hangi iyonun hücre içine girmesiyle gerçekleşir?`,
+    options: [
+      `Endolenf yüksek K⁺ içerdiği için açılan mekanik kanallardan hücre içine K⁺ girmesiyle`,
+      `Hücre dışına Na⁺ çıkmasıyla`,
+      `Hücre içine Cl⁻ girmesiyle`,
+      `Mg²⁺ kanallarının açılmasıyla`
+    ],
+    correct: 0,
+    explanation: `Stria vaskülaris tarafından üretilen endolenf K⁺'dan çok zengindir; stereosilyalar eğilince K⁺ kanalları açılır ve elektrokimyasal gradyanla K⁺ içeri girerek tüy hücresini depolarize eder.`
+  },
+  {
+    id: 109, unitId: `u10`, type: `Neden-Sonuç`,
+    stem: `Optik kiyazma düzeyinde nazal retinadan gelen lifler çaprazlaştığı için, yalnızca SOL optik traktus (kiyazma sonrası) kesilirse hangi görme alanı kaybı oluşur?`,
+    options: [
+      `Her iki gözde SAĞ görme alanı kaybı (sağ homonim hemianopsi)`,
+      `Yalnızca sol gözde tam körlük`,
+      `Her iki gözün şakak (bitemporal) alanlarında körlük`,
+      `Hiçbir görme kaybı olmaz`
+    ],
+    correct: 0,
+    explanation: `Sol optik traktus, sol gözün temporal (sağ görme alanı) ve sağ gözün nazal (sağ görme alanı) liflerini taşır; bu yüzden kesisi karşı taraf (sağ) görme alanını her iki gözde de kapatır.`
+  },
+  {
+    id: 110, unitId: `u10`, type: `Kavram Analizi`,
+    stem: `Koku (olfaksiyon) duyusunu diğer tüm duyulardan ayıran en önemli anatomik-nörofizyolojik özellik nedir?`,
+    options: [
+      `Kortekse gitmeden önce talamusa uğramayan tek duyu olması ve reseptör hücrelerinin yaşam boyu yenilenebilen gerçek nöronlar olması`,
+      `Yalnızca oksipital lobda işlenmesi`,
+      `Mekanoreseptör kullanması`,
+      `Sinyallerin omurilikten geçmesi`
+    ],
+    correct: 0,
+    explanation: `Olfaktör nöronlar aksonlarını doğrudan kribriform plaktan olfaktör bulbusa uzatır; buradan da talamus ara istasyonu olmadan piriform kortekse ve limbik sisteme (amigdala/hipokampus) gider.`
+  },
+
+  // --- ÜNİTE 11: OSS UYKU.pptx (11 soru) ---
+  {
+    id: 111, unitId: `u11`, type: `Mekanizma`,
+    stem: `Adrenerjik reseptör alt tipleri ile hücre içi G-protein sinyal yolaklarının doğru eşleşmesi hangisidir?`,
+    options: [
+      `α1 → Gq · α2 → Gi · β (β1, β2) → Gs`,
+      `α1 → Gs · α2 → Gq · β → Gi`,
+      `α1 → Gi · α2 → Gs · β → Gq`,
+      `Tümü yalnızca iyon kanalıdır, G-proteini kullanmaz`
+    ],
+    correct: 0,
+    explanation: `α1 reseptörleri Gq (IP₃/Ca²⁺ artışı — kasılma), α2 reseptörleri Gi (cAMP azaltır — inhibisyon), β reseptörleri ise Gs (cAMP artırır) üzerinden sinyal oluşturur.`
+  },
+  {
+    id: 112, unitId: `u11`, type: `Klinik Senaryo`,
+    stem: `Astım krizi geçiren bir hastada bronş düz kaslarını hızla gevşetmek için verilen ilaç (örn. salbutamol) hangi reseptörü seçici olarak uyarır?`,
+    options: [
+      `α1 adrenerjik reseptörü`,
+      `β2 adrenerjik reseptörü (Gs → cAMP artışı → bronkodilatasyon)`,
+      `M3 muskarinik reseptörü`,
+      `Nikotinik kas reseptörünü`
+    ],
+    correct: 1,
+    explanation: `β2 agonistleri cAMP'yi artırarak bronş düz kasını gevşetir; α1 agonistleri veya muskarinik M3 agonistleri ise bronşları daraltır.`
+  },
+  {
+    id: 113, unitId: `u11`, type: `Karşılaştırma`,
+    stem: `Sempatik ve parasempatik sinir sistemlerinin sindirim kanalı motilitesi ve salgısı üzerindeki etkileri nasıl farklılaşır?`,
+    options: [
+      `Sempatik etkinlik sindirim motilitesini ve salgıyı azaltırken sfinkterleri kasar; parasempatik etkinlik enterik devrelerle birlikte motiliteyi ve salgıyı artırır`,
+      `Her ikisi de sindirimi hızlandırır`,
+      `Parasempatik sistem yalnızca sfinkterleri kapatır`,
+      `Sempatik sistem mide asit salgısını maksimuma çıkarır`
+    ],
+    correct: 0,
+    explanation: `"Savaş ya da kaç" sırasında kan sindirimden kaslara yönlendirilir (sempatik inhibisyon); "dinlen ve sindir" durumunda ise vagus ve enterik sistem sindirimi ve salgıyı artırır.`
+  },
+  {
+    id: 114, unitId: `u11`, type: `Neden-Sonuç`,
+    stem: `Kalpte β1 adrenerjik reseptörlerin blokajı (örneğin propranolol veya metoprolol kullanımı) kalp hızı ve kasılma gücü üzerinde nasıl bir sonuç doğurur?`,
+    options: [
+      `SA düğüm ateşleme hızı, AV ileti hızı ve miyokard kontraktilitesi düşer; kalp daha sakin ve düşük oksijen tüketimiyle çalışır`,
+      `Kalp hızı dakikada 180'e çıkar`,
+      `Yalnızca bronşlar genişler`,
+      `Adrenal medulladan adrenalin salınımı durur`
+    ],
+    correct: 0,
+    explanation: `Kalpteki baskın sempatik reseptör β1'dir. β1 bloke edildiğinde Gs-cAMP artışı engellenir; kalp hızı (negatif kronotropi) ve kasılma gücü (negatif inotropi) azalır.`
+  },
+  {
+    id: 115, unitId: `u11`, type: `Kavram Analizi`,
+    stem: `Uyanık, sakin ve gözleri kapalı dinlenen bir kişide EEG'de en belirgin görülen beyin dalgası hangisidir?`,
+    options: [
+      `Yavaş ve yüksek genlikli Delta dalgaları`,
+      `Alfa dalgaları (8–13 Hz)`,
+      `Uyku iğcikleri`,
+      `İzoelektrik düz çizgi`
+    ],
+    correct: 1,
+    explanation: `Gözler kapalı sakin uyanıklıkta oksipital bölgede ritmik Alfa dalgaları baskındır; gözler açılıp zihinsel odaklanma artınca hızlı Beta dalgalarına (desenkronizasyon) geçilir.`
+  },
+  {
+    id: 116, unitId: `u11`, type: `Karşılaştırma`,
+    stem: `REM (paradoksal) uykuyu derin NREM (Evre 3 yavaş dalga) uykusundan ayıran temel fizyolojik özellik aşağıdakilerden hangisidir?`,
+    options: [
+      `REM uykusunda EEG uyanıklığa benzer (hızlı/desenkronize), hızlı göz hareketleri ve canlı rüyalar görülür ancak istemli iskelet kaslarında derin atoni (kas felci) vardır`,
+      `REM uykusunda en yavaş delta dalgaları görülür ve rüya görülmez`,
+      `NREM uykusunda tüm kaslar tamamen felçlidir`,
+      `REM uykusunda kalp hızı ve solunum tamamen sabit kalır`
+    ],
+    correct: 0,
+    explanation: `Beyin metabolizması ve EEG'si uyanık gibi aktifken kasların tamamen gevşek (atoni — rüyaları eyleme dökmemek için) olması nedeniyle REM'e "paradoksal uyku" denir.`
+  },
+  {
+    id: 117, unitId: `u11`, type: `Klinik Senaryo`,
+    stem: `Doğumundan beri kalp hastası olan ve selektif olmayan bir beta-bloker (hem β1 hem β2'yi bloke eden) kullanan astımlı bir hastada neden nefes darlığı (bronkospazm) tetiklenebilir?`,
+    options: [
+      `β2 reseptörlerinin bloke edilmesi bronş düz kasında gevşeme sağlayan sempatik tonusu ortadan kaldırıp bronş daralmasına yol açtığı için`,
+      `α1 reseptörleri aşırı uyarıldığı için`,
+      `REM uykusu uzadığı için`,
+      `Diyafram kası hiperpolarize olduğu için`
+    ],
+    correct: 0,
+    explanation: `Astımlılarda bronşları açık tutan β2 tonusu kritiktir; seçici olmayan beta-bloker β2'yi de kapatarak bronkokonstriksiyonu tetikleyebilir.`
+  },
+  {
+    id: 118, unitId: `u11`, type: `Mekanizma`,
+    stem: `Hem sempatik hem parasempatik sistemde tüm otonom gangliyonlarda (pregangliyonik → postgangliyonik sinapsta) kullanılan nörotransmitter ve reseptör tipi hangisidir?`,
+    options: [
+      `Noradrenalin — α1 reseptör`,
+      `Asetilkolin (ACh) — Nikotinik (Nn) reseptör`,
+      `Asetilkolin — Muskarinik reseptör`,
+      `GABA — GABA-A reseptör`
+    ],
+    correct: 1,
+    explanation: `Otonom sinir sisteminin ortak kuralıdır: tüm pregangliyonik lifler (sempatik, parasempatik ve adrenal medullaya gidenler) ACh salar ve gangliyondaki nikotinik reseptörleri uyarır.`
+  },
+  {
+    id: 119, unitId: `u11`, type: `Neden-Sonuç`,
+    stem: `Presinaptik α2 adrenerjik reseptörleri uyaran bir ilaç (örn. klonidin) verildiğinde sempatik sinir ucundan noradrenalin salınımına ne olur?`,
+    options: [
+      `Gi proteini aracılığıyla cAMP düşer ve presinaptik noradrenalin salınımı İNHİBE edilir (negatif geri bildirim)`,
+      `Noradrenalin salınımı 5 kat artar`,
+      `Kalp hızı hızla yükselir`,
+      `M3 muskarinik reseptörler açılır`
+    ],
+    correct: 0,
+    explanation: `α2 reseptörleri otoreseptör olarak çalışır; uyarıldığında Gi proteiniyle noradrenalin salınımını frenler ve merkezi sempatik çıkışı azaltarak tansiyonu düşürür.`
+  },
+  {
+    id: 120, unitId: `u11`, type: `Kavram Analizi`,
+    stem: `Sirkadiyen uyku-uyanıklık ritminin ana biyolojik saati beyinde hangi çekirdekte yer alır ve karanlıkta hangi hormonu uyarır?`,
+    options: [
+      `Hipotalamustaki Suprakiazmatik Çekirdek (SCN) — karanlıkta epifiz bezinden Melatonin salgılanmasını artırır`,
+      `Medulla oblongata — kortizolü tamamen durdurur`,
+      `Serebellum — oksitosin salgılar`,
+      `Talamus VPL — insülin salgılar`
+    ],
+    correct: 0,
+    explanation: `Retinadan gelen ışık bilgisi SCN'ye ulaşır; ışık azaldığında SCN üzerindeki inhibisyon kalkar ve pineal (epifiz) bezden uyku başlatıcı melatonin salınır.`
+  },
+  {
+    id: 121, unitId: `u11`, type: `Klinik Senaryo`,
+    stem: `Aşırı terleme, gözbebeklerinde nokta şeklinde küçülme (miyozis), bronşlarda salgı artışı, bradikardi ve yoğun ishal (SLUDGE tablosu) ile acile getirilen hastada hangi otonom reseptör grubu aşırı uyarılmıştır?`,
+    options: [
+      `Muskarinik kolinerjik reseptörler (örn. asetilkolinesteraz zehirlenmesi)`,
+      `β2 adrenerjik reseptörler`,
+      `α1 adrenerjik reseptörler`,
+      `α2 presinaptik reseptörler`
+    ],
+    correct: 0,
+    explanation: `Parasempatik muskarinik aşırı uyarılma; salgı bezlerini (ter, tükürük, gözyaşı, bronş), GİS motilitesini (ishal), iris sfinkterini (miyozis) artırır ve kalbi yavaşlatır (bradikardi).`
+  }
+];
+
+// ==================== 3. UYGULAMA DURUMU (STATE) ====================
+let appState = {
+  mainView: `logic`,
+  activeUnitId: `u1`,
+  completedUnits: [],
+  answers: {},      // { questionId: selectedOptionIndex }
+  flagged: [],      // [ questionId ]
+  quizMode: `study`, // 'study' | 'exam'
+  filterUnit: `all`,
+  filterType: `all`,
+  filterStatus: `all`,
+  currentQIdx: 0,
+  mockActive: false,
+  mockIds: [],
+  mockSubmitted: false,
+  mockElapsedSec: 0,
+  apPhase: `rest`,
+  coHr: 75,
+  coEdv: 120,
+  coEsv: 50,
+  bloodDonor: `O`,
+  bloodRecipient: `A`
+};
+
+let filteredQuestions = [...QUESTIONS];
+let mockTimerHandle = null;
+
+// ==================== 4. KALICILIK VE BAŞLATMA ====================
+async function initApp() {
+  populateUnitDropdown();
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        appState = Object.assign({}, appState, saved);
+      }
+    }
+  } catch (e) {
+    // Varsayılan durumla devam et
+  }
+
+  // Filtre kontrollerini eşle
+  const fu = document.getElementById(`filter-unit`);
+  const ft = document.getElementById(`filter-type`);
+  const fs = document.getElementById(`filter-status`);
+  const qm = document.getElementById(`quiz-mode-select`);
+  if (fu) fu.value = appState.filterUnit || `all`;
+  if (ft) ft.value = appState.filterType || `all`;
+  if (fs) fs.value = appState.filterStatus || `all`;
+  if (qm) qm.value = appState.quizMode || `study`;
+
+  renderAll();
+
+  if (appState.mockActive && !appState.mockSubmitted) {
+    startMockTimer();
+  }
+
+  if (window.lucide && typeof window.lucide.createIcons === `function`) {
+    window.lucide.createIcons();
+  }
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+async function persistState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (e) {
+    // Sessizce geç
+  }
+}
+
+function populateUnitDropdown() {
+  const select = document.getElementById(`filter-unit`);
+  if (!select) return;
+  UNITS.forEach(u => {
+    const opt = document.createElement(`option`);
+    opt.value = u.id;
+    opt.textContent = `${u.code}. ${u.title} (${u.source})`;
+    select.appendChild(opt);
+  });
+}
+
+function renderAll() {
+  updateKPIs();
+  switchMainView(appState.mainView, true);
+  renderUnitSidebar();
+  renderUnitDetail();
+  recomputeFilteredQuestions();
+  renderQuizArea();
+}
+
+// ==================== 5. KPI & NAVİGASYON ====================
+function updateKPIs() {
+  const doneUnits = appState.completedUnits.length;
+  const elUnits = document.getElementById(`kpi-units`);
+  const elUnitsCard = document.getElementById(`kpi-units-card`);
+  const elUnitsCap = document.getElementById(`kpi-units-cap`);
+  if (elUnits) elUnits.textContent = `${doneUnits} / 11`;
+  if (elUnitsCard) elUnitsCard.dataset.status = doneUnits === 11 ? `ok` : `info`;
+  if (elUnitsCap) {
+    elUnitsCap.textContent = doneUnits === 11 ? `Tüm üniteler tamamlandı!` : `Kalan ${11 - doneUnits} ünite özetini inceleyin`;
+    elUnitsCap.className = `kpi-caption${doneUnits === 11 ? ` ok` : ``}`;
+  }
+
+  const ansKeys = Object.keys(appState.answers);
+  const totalAns = ansKeys.length;
+  let correctCount = 0;
+  const unitStats = {};
+  UNITS.forEach(u => { unitStats[u.id] = { total: 0, ok: 0, title: u.title }; });
+
+  ansKeys.forEach(qidStr => {
+    const qid = Number(qidStr);
+    const q = QUESTIONS.find(item => item.id === qid);
+    if (!q) return;
+    unitStats[q.unitId].total += 1;
+    if (appState.answers[qidStr] === q.correct) {
+      correctCount += 1;
+      unitStats[q.unitId].ok += 1;
+    }
+  });
+
+  const elAns = document.getElementById(`kpi-answered`);
+  const elAnsCap = document.getElementById(`kpi-answered-cap`);
+  if (elAns) elAns.textContent = `${totalAns} / ${QUESTIONS.length}`;
+  if (elAnsCap) elAnsCap.textContent = totalAns > 0 ? `${correctCount} doğru, ${totalAns - correctCount} yanlış` : `Her kaynaktan 11 özgün soru`;
+
+  const elAcc = document.getElementById(`kpi-accuracy`);
+  const elAccCard = document.getElementById(`kpi-acc-card`);
+  const elAccCap = document.getElementById(`kpi-accuracy-cap`);
+  if (totalAns === 0) {
+    if (elAcc) elAcc.textContent = `—`;
+    if (elAccCard) elAccCard.dataset.status = `info`;
+    if (elAccCap) {
+      elAccCap.textContent = `İlk soruyu yanıtladığınızda hesaplanır`;
+      elAccCap.className = `kpi-caption`;
+    }
+  } else {
+    const pct = Math.round((correctCount / totalAns) * 100);
+    if (elAcc) elAcc.textContent = `%${pct}`;
+    if (elAccCard) elAccCard.dataset.status = pct >= 70 ? `ok` : (pct >= 50 ? `warn` : `alert`);
+    if (elAccCap) {
+      elAccCap.textContent = pct >= 70 ? `Hedef aralıkta (≥ %70)` : `Tekrar ile güçlendirin`;
+      elAccCap.className = `kpi-caption ${pct >= 70 ? `ok` : `alert`}`;
+    }
+  }
+
+  // En zayıf üniteyi bul
+  let weakest = null;
+  let lowestRate = 2;
+  Object.keys(unitStats).forEach(uid => {
+    const st = unitStats[uid];
+    if (st.total >= 2) {
+      const rate = st.ok / st.total;
+      if (rate < lowestRate) {
+        lowestRate = rate;
+        weakest = { id: uid, title: st.title, pct: Math.round(rate * 100), total: st.total };
+      }
+    }
+  });
+  const elWeak = document.getElementById(`kpi-weakest`);
+  const elWeakCap = document.getElementById(`kpi-weakest-cap`);
+  const elWeakCard = document.getElementById(`kpi-focus-card`);
+  if (weakest) {
+    if (elWeak) elWeak.textContent = weakest.title;
+    if (elWeakCap) elWeakCap.textContent = `${weakest.total} soruda %${weakest.pct} başarı`;
+    if (elWeakCard) elWeakCard.dataset.status = weakest.pct < 65 ? `alert` : `ok`;
+  } else {
+    if (elWeak) elWeak.textContent = `Henüz belirlenmedi`;
+    if (elWeakCap) elWeakCap.textContent = `En az 2 soru çözülen üniteler karşılaştırılır`;
+    if (elWeakCard) elWeakCard.dataset.status = `warn`;
+  }
+}
+
+function switchMainView(view, skipSave) {
+  appState.mainView = view;
+  const vLogic = document.getElementById(`view-logic`);
+  const vQuiz = document.getElementById(`view-quiz`);
+  const tLogic = document.getElementById(`tab-logic`);
+  const tQuiz = document.getElementById(`tab-quiz`);
+  if (vLogic) vLogic.classList.toggle(`hidden`, view !== `logic`);
+  if (vQuiz) vQuiz.classList.toggle(`hidden`, view !== `quiz`);
+  if (tLogic) tLogic.setAttribute(`aria-selected`, view === `logic` ? `true` : `false`);
+  if (tQuiz) tQuiz.setAttribute(`aria-selected`, view === `quiz` ? `true` : `false`);
+  if (!skipSave) persistState();
+}
+
+function handleResetProgress(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.classList.add(`btn-danger-arm`);
+    btn.innerHTML = `<span>Eminseniz tekrar tıklayın</span>`;
+    setTimeout(() => {
+      if (btn.dataset.armed === `true`) {
+        btn.dataset.armed = `false`;
+        btn.classList.remove(`btn-danger-arm`);
+        btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>İlerlemeyi Sıfırla</span>`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }, 4000);
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.classList.remove(`btn-danger-arm`);
+  btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>İlerlemeyi Sıfırla</span>`;
+  appState.completedUnits = [];
+  appState.answers = {};
+  appState.flagged = [];
+  appState.mockActive = false;
+  appState.mockIds = [];
+  appState.mockSubmitted = false;
+  appState.currentQIdx = 0;
+  stopMockTimer();
+  persistState();
+  renderAll();
+  if (window.lucide) window.lucide.createIcons();
+}
+
+// ==================== 6. KONU ÖZETLERİ ("BİLGİ MANTIĞI") ====================
+function renderUnitSidebar() {
+  const list = document.getElementById(`unit-nav-list`);
+  if (!list) return;
+  let html = ``;
+  UNITS.forEach(u => {
+    const isActive = appState.activeUnitId === u.id;
+    const isDone = appState.completedUnits.includes(u.id);
+    const unitQs = QUESTIONS.filter(q => q.unitId === u.id);
+    const solved = unitQs.filter(q => appState.answers[q.id] !== undefined).length;
+    html += `
+      <button type="button" class="unit-nav-btn" aria-current="${isActive ? `true` : `false`}" onclick="selectUnit('${u.id}')">
+        <span class="unit-nav-title"><strong>${u.code}.</strong> ${u.title}</span>
+        <span class="unit-nav-meta">${isDone ? `✓ ` : ``}${solved}/11</span>
+      </button>
+    `;
+  });
+  list.innerHTML = html;
+}
+
+function selectUnit(unitId) {
+  appState.activeUnitId = unitId;
+  persistState();
+  renderUnitSidebar();
+  renderUnitDetail();
+}
+
+function toggleUnitComplete(unitId) {
+  const idx = appState.completedUnits.indexOf(unitId);
+  if (idx === -1) {
+    appState.completedUnits.push(unitId);
+  } else {
+    appState.completedUnits.splice(idx, 1);
+  }
+  persistState();
+  updateKPIs();
+  renderUnitSidebar();
+  renderUnitDetail();
+}
+
+function jumpToUnitQuestions(unitId) {
+  appState.mockActive = false;
+  appState.mockSubmitted = false;
+  stopMockTimer();
+  appState.filterUnit = unitId;
+  appState.filterType = `all`;
+  appState.filterStatus = `all`;
+  appState.currentQIdx = 0;
+
+  const fu = document.getElementById(`filter-unit`);
+  const ft = document.getElementById(`filter-type`);
+  const fs = document.getElementById(`filter-status`);
+  if (fu) fu.value = unitId;
+  if (ft) ft.value = `all`;
+  if (fs) fs.value = `all`;
+
+  switchMainView(`quiz`, true);
+  recomputeFilteredQuestions();
+  renderQuizArea();
+  persistState();
+}
+
+function renderUnitDetail() {
+  const container = document.getElementById(`unit-detail-container`);
+  if (!container) return;
+  const unit = UNITS.find(u => u.id === appState.activeUnitId) || UNITS[0];
+  const isDone = appState.completedUnits.includes(unit.id);
+
+  let mechanismsHtml = `<ol class="chain-list">`;
+  unit.mechanisms.forEach((m, i) => {
+    mechanismsHtml += `
+      <li class="chain-item">
+        <span class="chain-step">${i + 1}</span>
+        <span>${m}</span>
+      </li>
+    `;
+  });
+  mechanismsHtml += `</ol>`;
+
+  let tableHtml = `<div class="table-wrap"><table><thead><tr>`;
+  unit.tableHeaders.forEach(h => { tableHtml += `<th>${h}</th>`; });
+  tableHtml += `</tr></thead><tbody>`;
+  unit.tableRows.forEach(row => {
+    tableHtml += `<tr>`;
+    row.forEach((cell, idx) => {
+      tableHtml += `<td>${idx === 0 ? `<strong>${cell}</strong>` : cell}</td>`;
+    });
+    tableHtml += `</tr>`;
+  });
+  tableHtml += `</tbody></table></div>`;
+
+  let labHtml = ``;
+  if (unit.labType === `action_potential`) {
+    labHtml = renderActionPotentialLab();
+  } else if (unit.labType === `cardiac_output`) {
+    labHtml = renderCardiacOutputLab();
+  } else if (unit.labType === `blood_group`) {
+    labHtml = renderBloodGroupLab();
+  }
+
+  container.innerHTML = `
+    <article class="panel-card">
+      <div class="unit-header-row">
+        <div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; margin-bottom: var(--space-xs);">
+            <span class="chip" data-status="info">Kaynak: ${unit.source}</span>
+            ${isDone ? `<span class="chip">Tamamlandı</span>` : `<span class="chip" data-status="warn">İnceleniyor</span>`}
+          </div>
+          <h2 class="section-heading">${unit.code}. ${unit.title}</h2>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn ${isDone ? `btn-secondary` : `btn-ghost`}" onclick="toggleUnitComplete('${unit.id}')">
+            <span>${isDone ? `Tamamlandı İşaretini Kaldır` : `Üniteyi Tamamlandı İşaretle`}</span>
+          </button>
+          <button type="button" class="btn btn-primary" onclick="jumpToUnitQuestions('${unit.id}')">
+            <span>Bu Ünitenin 11 Sorusunu Çöz</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-bottom: var(--space-lg);">
+        <h3 class="sub-heading" style="color: var(--on-primary-container);">Temel Bilgi Mantığı (Büyük Resim)</h3>
+        <p style="margin: 0;">${unit.coreLogic}</p>
+      </div>
+
+      <section style="margin-bottom: var(--space-lg);">
+        <h3 class="sub-heading">Mekanizma ve Neden-Sonuç Zinciri</h3>
+        ${mechanismsHtml}
+      </section>
+
+      <section style="margin-bottom: var(--space-lg);">
+        <h3 class="sub-heading">Karşılaştırma &amp; Özet Tablosu</h3>
+        ${tableHtml}
+      </section>
+
+      <div class="callout warn">
+        <strong>Final Sınavı Odak Noktası:</strong> ${unit.examTrap}
+      </div>
+
+      ${labHtml}
+    </article>
+  `;
+}
+
+// ==================== 6B. GÖMÜLÜ İNTERAKTİF FİZYOLOJİ GEZGİNLERİ ====================
+function renderActionPotentialLab() {
+  const phases = {
+    rest: { label: `Dinlenim (-70 mV)`, desc: `Voltaj kapılı Na⁺ ve K⁺ kanalları kapalı, yalnızca sızıntı kanalları açık. Zar içte negatif (-), dışta pozitif (+) polarize haldedir.` },
+    depol: { label: `Depolarizasyon (-55 → +30 mV)`, desc: `Eşik değer aşılınca voltaj kapılı Na⁺ kanalları hızla açılır. Hücre içine hızlı Na⁺ girişi pozitifi artırır (pozitif geri bildirim).` },
+    repol: { label: `Repolarizasyon (+30 → -70 mV)`, desc: `Na⁺ kanalları inaktive olur (mutlak refrakter dönem); voltaj kapılı K⁺ kanalları açılarak K⁺'yı dışarı çıkarır.` },
+    hyper: { label: `Hiperpolarizasyon (-85 mV)`, desc: `K⁺ kanalları yavaş kapandığı için zar -70 mV'un altına iner; yalnızca güçlü uyaranla aşılabilen rölatif refrakter dönem oluşur.` }
+  };
+  const active = phases[appState.apPhase] || phases.rest;
+  const cxMap = { rest: 60, depol: 195, repol: 265, hyper: 335 };
+  const cyMap = { rest: 145, depol: 32, repol: 95, hyper: 168 };
+  const px = cxMap[appState.apPhase] || 60;
+  const py = cyMap[appState.apPhase] || 145;
+
+  return `
+    <div class="lab-box">
+      <h3 class="sub-heading">İnteraktif Aksiyon Potansiyeli Evre Gezgini</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+        <button type="button" class="btn ${appState.apPhase === `rest` ? `btn-primary` : `btn-ghost`}" onclick="setApPhase('rest')">1. Dinlenim</button>
+        <button type="button" class="btn ${appState.apPhase === `depol` ? `btn-primary` : `btn-ghost`}" onclick="setApPhase('depol')">2. Depolarizasyon</button>
+        <button type="button" class="btn ${appState.apPhase === `repol` ? `btn-primary` : `btn-ghost`}" onclick="setApPhase('repol')">3. Repolarizasyon</button>
+        <button type="button" class="btn ${appState.apPhase === `hyper` ? `btn-primary` : `btn-ghost`}" onclick="setApPhase('hyper')">4. Hiperpolarizasyon</button>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--space-md); align-items: center;">
+        <svg class="svg-box" viewBox="0 0 420 200" role="img" aria-label="Aksiyon potansiyeli eğrisi">
+          <line x1="40" y1="20" x2="40" y2="180" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="40" y1="180" x2="400" y2="180" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="40" y1="125" x2="400" y2="125" stroke="var(--data-3)" stroke-dasharray="4 4" stroke-width="1.2"/>
+          <text x="46" y="120" fill="var(--on-surface-variant)" font-size="10" font-family="var(--font-label)">Eşik (-55 mV)</text>
+          <text x="6" y="149" fill="var(--on-surface-variant)" font-size="10" font-family="var(--font-label)">-70</text>
+          <text x="6" y="36" fill="var(--on-surface-variant)" font-size="10" font-family="var(--font-label)">+30</text>
+          <path d="M 40 145 L 130 145 Q 155 142 165 125 L 195 30 L 220 30 L 285 168 Q 320 175 355 145 L 400 145" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="${px}" cy="${py}" r="7" fill="var(--tertiary)" stroke="var(--background)" stroke-width="2"/>
+        </svg>
+        <div class="callout ok">
+          <strong>${active.label}</strong>
+          <p style="margin: var(--space-xs) 0 0 0;">${active.desc}</p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function setApPhase(phase) {
+  appState.apPhase = phase;
+  renderUnitDetail();
+}
+
+function renderCardiacOutputLab() {
+  const sv = Math.max(0, appState.coEdv - appState.coEsv);
+  const co = ((appState.coHr * sv) / 1000).toFixed(2);
+  const ef = appState.coEdv > 0 ? Math.round((sv / appState.coEdv) * 100) : 0;
+  const inRange = Number(co) >= 4.0 && Number(co) <= 8.0;
+
+  return `
+    <div class="lab-box">
+      <h3 class="sub-heading">İnteraktif Kalp Debisi (CO = HR × SV) ve Ejeksiyon Fraksiyonu Hesaplayıcı</h3>
+      <div class="lab-controls">
+        <div class="field-group">
+          <label class="field-label" for="co-hr-slider">Kalp Hızı (HR): <span id="co-hr-val">${appState.coHr}</span> atım/dk</label>
+          <input type="range" id="co-hr-slider" min="40" max="170" value="${appState.coHr}" oninput="updateCardiacLab('hr', this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="co-edv-slider">Diyastol Sonu Hacim (EDV): <span id="co-edv-val">${appState.coEdv}</span> mL</label>
+          <input type="range" id="co-edv-slider" min="80" max="180" value="${appState.coEdv}" oninput="updateCardiacLab('edv', this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="co-esv-slider">Sistol Sonu Hacim (ESV): <span id="co-esv-val">${appState.coEsv}</span> mL</label>
+          <input type="range" id="co-esv-slider" min="25" max="100" value="${appState.coEsv}" oninput="updateCardiacLab('esv', this.value)">
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="status-card" data-status="info">
+          <span class="kpi-label">Atım Hacmi (EDV - ESV)</span>
+          <span class="kpi-value" id="lab-sv">${sv} mL</span>
+        </div>
+        <div class="status-card" data-status="${inRange ? `ok` : `warn`}">
+          <span class="kpi-label">Kalp Debisi (CO)</span>
+          <span class="kpi-value" id="lab-co">${co} L/dk</span>
+          <span class="kpi-caption">${inRange ? `Normal dinlenim aralığında (4–8 L/dk)` : `Dinlenim sınırları dışında`}</span>
+        </div>
+        <div class="status-card" data-status="${ef >= 55 ? `ok` : `alert`}">
+          <span class="kpi-label">Ejeksiyon Fraksiyonu (SV/EDV)</span>
+          <span class="kpi-value" id="lab-ef">%${ef}</span>
+          <span class="kpi-caption">${ef >= 55 ? `Normal sistolik pompa gücü (≥ %55)` : `Düşük EF (< %55)`}</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function updateCardiacLab(field, val) {
+  const num = Number(val);
+  if (field === `hr`) appState.coHr = num;
+  if (field === `edv`) appState.coEdv = num;
+  if (field === `esv`) appState.coEsv = num;
+  renderUnitDetail();
+}
+
+function renderBloodGroupLab() {
+  const donorAntigens = { O: [], A: [`A`], B: [`B`], AB: [`A`, `B`] };
+  const recAntibodies = { O: [`A`, `B`], A: [`B`], B: [`A`], AB: [] };
+  const dAnt = donorAntigens[appState.bloodDonor] || [];
+  const rAb = recAntibodies[appState.bloodRecipient] || [];
+  const conflict = dAnt.some(a => rAb.includes(a));
+
+  return `
+    <div class="lab-box">
+      <h3 class="sub-heading">İnteraktif ABO Eritrosit Nakil Uyumluluk Testi</h3>
+      <div class="lab-controls">
+        <div class="field-group">
+          <label class="field-label" for="blood-donor-sel">Verici Eritrosit Grubu</label>
+          <select id="blood-donor-sel" class="select-control" onchange="updateBloodLab('donor', this.value)">
+            <option value="O" ${appState.bloodDonor === `O` ? `selected` : ``}>O (Antijen yok)</option>
+            <option value="A" ${appState.bloodDonor === `A` ? `selected` : ``}>A (A antijeni)</option>
+            <option value="B" ${appState.bloodDonor === `B` ? `selected` : ``}>B (B antijeni)</option>
+            <option value="AB" ${appState.bloodDonor === `AB` ? `selected` : ``}>AB (A ve B antijeni)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="blood-rec-sel">Alıcı Plazma Grubu</label>
+          <select id="blood-rec-sel" class="select-control" onchange="updateBloodLab('recipient', this.value)">
+            <option value="O" ${appState.bloodRecipient === `O` ? `selected` : ``}>O (Anti-A ve Anti-B içerir)</option>
+            <option value="A" ${appState.bloodRecipient === `A` ? `selected` : ``}>A (Anti-B içerir)</option>
+            <option value="B" ${appState.bloodRecipient === `B` ? `selected` : ``}>B (Anti-A içerir)</option>
+            <option value="AB" ${appState.bloodRecipient === `AB` ? `selected` : ``}>AB (Doğal antikor yok)</option>
+          </select>
+        </div>
+      </div>
+      <div class="callout ${conflict ? `warn` : `ok`}" style="${conflict ? `background: var(--error-tint); border-left-color: var(--error);` : ``}">
+        <strong>${conflict ? `UYUMSUZ NAKİL — Aglütinasyon ve Hemoliz Riski!` : `UYUMLU NAKİL — Güvenli Eritrosit Transferi`}</strong>
+        <p style="margin: var(--space-xs) 0 0 0;">
+          ${conflict
+            ? `Alıcının (${appState.bloodRecipient}) plazmasındaki doğal antikorlar, vericinin (${appState.bloodDonor}) eritrosit yüzeyindeki antijene saldırarak damar içi kümelenmeye (aglütinasyon) yol açar.`
+            : `Alıcının (${appState.bloodRecipient}) plazmasında, vericinin (${appState.bloodDonor}) eritrositlerine karşı saldıracak bir antikor bulunmamaktadır.`}
+        </p>
+      </div>
+    </div>
+  `;
+}
+
+function updateBloodLab(role, val) {
+  if (role === `donor`) appState.bloodDonor = val;
+  if (role === `recipient`) appState.bloodRecipient = val;
+  renderUnitDetail();
+}
+
+// ==================== 7. SORU BANKASI & DENEME SINAVI ====================
+function applyQuizFilters() {
+  const fu = document.getElementById(`filter-unit`);
+  const ft = document.getElementById(`filter-type`);
+  const fs = document.getElementById(`filter-status`);
+  appState.filterUnit = fu ? fu.value : `all`;
+  appState.filterType = ft ? ft.value : `all`;
+  appState.filterStatus = fs ? fs.value : `all`;
+  appState.currentQIdx = 0;
+  recomputeFilteredQuestions();
+  persistState();
+  renderQuizArea();
+}
+
+function changeQuizMode(mode) {
+  appState.quizMode = mode;
+  persistState();
+  renderQuizArea();
+}
+
+function recomputeFilteredQuestions() {
+  if (appState.mockActive && Array.isArray(appState.mockIds) && appState.mockIds.length > 0) {
+    filteredQuestions = appState.mockIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+  } else {
+    filteredQuestions = QUESTIONS.filter(q => {
+      if (appState.filterUnit !== `all` && q.unitId !== appState.filterUnit) return false;
+      if (appState.filterType !== `all` && q.type !== appState.filterType) return false;
+      const ans = appState.answers[q.id];
+      if (appState.filterStatus === `unanswered` && ans !== undefined) return false;
+      if (appState.filterStatus === `wrong` && (ans === undefined || ans === q.correct)) return false;
+      if (appState.filterStatus === `flagged` && !appState.flagged.includes(q.id)) return false;
+      return true;
+    });
+  }
+  if (appState.currentQIdx >= filteredQuestions.length) {
+    appState.currentQIdx = Math.max(0, filteredQuestions.length - 1);
+  }
+}
+
+function startMockExam(count) {
+  // Her üniteden dengeli soru seç
+  const pool = [];
+  const perUnit = Math.floor(count / UNITS.length);
+  const used = new Set();
+
+  UNITS.forEach(u => {
+    const unitQs = QUESTIONS.filter(q => q.unitId === u.id).slice();
+    shuffleArray(unitQs);
+    for (let i = 0; i < perUnit && i < unitQs.length; i++) {
+      pool.push(unitQs[i].id);
+      used.add(unitQs[i].id);
+    }
+  });
+
+  const remaining = QUESTIONS.filter(q => !used.has(q.id)).slice();
+  shuffleArray(remaining);
+  while (pool.length < count && remaining.length > 0) {
+    pool.push(remaining.pop().id);
+  }
+  shuffleArray(pool);
+
+  // Deneme sorularının önceki yanıtlarını temizle ki taze sınav olsun
+  pool.forEach(id => { delete appState.answers[id]; });
+
+  appState.mockActive = true;
+  appState.mockIds = pool;
+  appState.mockSubmitted = false;
+  appState.mockElapsedSec = 0;
+  appState.quizMode = `exam`;
+  appState.currentQIdx = 0;
+
+  const qm = document.getElementById(`quiz-mode-select`);
+  if (qm) qm.value = `exam`;
+
+  switchMainView(`quiz`, true);
+  recomputeFilteredQuestions();
+  startMockTimer();
+  persistState();
+  updateKPIs();
+  renderQuizArea();
+}
+
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+  }
+}
+
+function startMockTimer() {
+  stopMockTimer();
+  updateTimerLabel();
+  mockTimerHandle = setInterval(() => {
+    appState.mockElapsedSec += 1;
+    updateTimerLabel();
+  }, 1000);
+}
+
+function stopMockTimer() {
+  if (mockTimerHandle) {
+    clearInterval(mockTimerHandle);
+    mockTimerHandle = null;
+  }
+}
+
+function updateTimerLabel() {
+  const chip = document.getElementById(`exam-timer-chip`);
+  if (!chip) return;
+  const mins = String(Math.floor(appState.mockElapsedSec / 60)).padStart(2, `0`);
+  const secs = String(appState.mockElapsedSec % 60).padStart(2, `0`);
+  chip.textContent = `Süre: ${mins}:${secs}`;
+}
+
+function finishMockExam() {
+  appState.mockSubmitted = true;
+  appState.quizMode = `study`;
+  stopMockTimer();
+  persistState();
+  updateKPIs();
+  renderQuizArea();
+}
+
+function exitMockExam() {
+  appState.mockActive = false;
+  appState.mockIds = [];
+  appState.mockSubmitted = false;
+  appState.quizMode = `study`;
+  stopMockTimer();
+  const qm = document.getElementById(`quiz-mode-select`);
+  if (qm) qm.value = `study`;
+  recomputeFilteredQuestions();
+  persistState();
+  renderQuizArea();
+}
+
+function selectAnswer(questionId, optIndex) {
+  if (appState.mockActive && appState.mockSubmitted) return;
+  appState.answers[questionId] = optIndex;
+  persistState();
+  updateKPIs();
+  renderUnitSidebar();
+  renderQuizArea();
+}
+
+function toggleFlagQuestion(questionId) {
+  const idx = appState.flagged.indexOf(questionId);
+  if (idx === -1) {
+    appState.flagged.push(questionId);
+  } else {
+    appState.flagged.splice(idx, 1);
+  }
+  persistState();
+  renderQuizArea();
+}
+
+function goToQuestionIndex(idx) {
+  if (idx < 0 || idx >= filteredQuestions.length) return;
+  appState.currentQIdx = idx;
+  persistState();
+  renderQuizArea();
+}
+
+function renderQuizArea() {
+  const banner = document.getElementById(`mock-exam-banner`);
+  const resultPanel = document.getElementById(`mock-result-panel`);
+  const stage = document.getElementById(`question-stage`);
+  const palGrid = document.getElementById(`palette-grid`);
+  const palCount = document.getElementById(`palette-count`);
+  const palFill = document.getElementById(`palette-progress-fill`);
+  const finishBtn = document.getElementById(`btn-finish-exam`);
+
+  if (banner) banner.classList.toggle(`hidden`, !appState.mockActive);
+  if (finishBtn) finishBtn.classList.toggle(`hidden`, appState.mockSubmitted);
+  if (banner && appState.mockActive) {
+    const bTitle = document.getElementById(`mock-banner-title`);
+    if (bTitle) bTitle.textContent = appState.mockSubmitted ? `Deneme Sınavı Tamamlandı — İnceleme Modu` : `${filteredQuestions.length} Soruluk Deneme Sınavı Aktif`;
+  }
+
+  // Deneme Sonuç Raporu
+  if (resultPanel) {
+    if (appState.mockActive && appState.mockSubmitted) {
+      let ok = 0;
+      let blank = 0;
+      filteredQuestions.forEach(q => {
+        const a = appState.answers[q.id];
+        if (a === undefined) blank += 1;
+        else if (a === q.correct) ok += 1;
+      });
+      const wrong = filteredQuestions.length - ok - blank;
+      const scorePct = Math.round((ok / filteredQuestions.length) * 100);
+      resultPanel.classList.remove(`hidden`);
+      resultPanel.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div>
+            <span class="chip" data-status="${scorePct >= 70 ? `ok` : `alert`}">Deneme Puanı: %${scorePct}</span>
+            <h3 class="sub-heading" style="margin-top: var(--space-xs);">${filteredQuestions.length} Soruda ${ok} Doğru · ${wrong} Yanlış · ${blank} Boş</h3>
+            <p style="margin: 0; color: var(--on-surface-variant);">Aşağıdaki soru gezgininden tüm soruların açıklamalı çözümlerini inceleyebilirsiniz.</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="exitMockExam()">Soru Bankasına Dön</button>
+        </div>
+      `;
+    } else {
+      resultPanel.classList.add(`hidden`);
+    }
+  }
+
+  // Boş Durum
+  if (!stage) return;
+  if (filteredQuestions.length === 0) {
+    stage.innerHTML = `
+      <div class="panel-card">
+        <h3 class="sub-heading">Bu filtreye uygun soru bulunamadı</h3>
+        <p style="color: var(--on-surface-variant);">Seçili filtre kombinasyonunda gösterilecek soru kalmadı. Tüm soruları görmek için filtreleri sıfırlayabilirsiniz.</p>
+        <button type="button" class="btn btn-primary" onclick="resetQuizFilters()">Filtreleri Sıfırla</button>
+      </div>
+    `;
+    if (palGrid) palGrid.innerHTML = ``;
+    if (palCount) palCount.textContent = `0 / 0`;
+    if (palFill) palFill.style.width = `0%`;
+    return;
+  }
+
+  const q = filteredQuestions[appState.currentQIdx];
+  const unit = UNITS.find(u => u.id === q.unitId);
+  const userAns = appState.answers[q.id];
+  const isFlagged = appState.flagged.includes(q.id);
+  const revealFeedback = (appState.quizMode === `study` && userAns !== undefined) || (appState.mockActive && appState.mockSubmitted);
+  const isCorrect = userAns === q.correct;
+
+  const letters = [`A`, `B`, `C`, `D`];
+  let optionsHtml = `<div class="options-list">`;
+  q.options.forEach((optText, idx) => {
+    let cls = `option-btn`;
+    if (revealFeedback) {
+      if (idx === q.correct) cls += ` correct`;
+      else if (idx === userAns) cls += ` wrong`;
+    } else if (idx === userAns) {
+      cls += ` selected`;
+    }
+    optionsHtml += `
+      <button type="button" class="${cls}" onclick="selectAnswer(${q.id}, ${idx})">
+        <span class="option-letter">${letters[idx]}</span>
+        <span>${optText}</span>
+      </button>
+    `;
+  });
+  optionsHtml += `</div>`;
+
+  let expHtml = ``;
+  if (revealFeedback) {
+    expHtml = `
+      <div class="explanation-box ${isCorrect ? `ok` : `wrong`}">
+        <div style="font-weight: 700; margin-bottom: var(--space-xs);">
+          ${userAns === undefined ? `Boş Bırakıldı — Doğru Cevap: ${letters[q.correct]}` : (isCorrect ? `Doğru Yanıt! (${letters[q.correct]})` : `Yanlış Yanıt — Doğru Cevap: ${letters[q.correct]}`)}
+        </div>
+        <p style="margin: 0;">${q.explanation}</p>
+        <div style="margin-top: var(--space-xs); font-size: var(--label-size); color: var(--on-surface-variant);">
+          Kaynak: ${unit ? unit.source : ``} · ${unit ? unit.title : ``}
+        </div>
+      </div>
+    `;
+  }
+
+  stage.innerHTML = `
+    <article class="question-card" data-result="${revealFeedback ? (isCorrect ? `correct` : `wrong`) : `neutral`}">
+      <div class="q-meta-bar">
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center;">
+          <span class="chip" data-status="info">Soru ${appState.currentQIdx + 1} / ${filteredQuestions.length}</span>
+          <span class="chip" data-status="warn">${q.type}</span>
+          <span class="chip">${unit ? `${unit.code}. ${unit.source}` : ``}</span>
+        </div>
+        <button type="button" class="btn ${isFlagged ? `btn-secondary` : `btn-ghost`}" onclick="toggleFlagQuestion(${q.id})">
+          <span>${isFlagged ? `İşaretli (Tekrar)` : `Tekrar İçin İşaretle`}</span>
+        </button>
+      </div>
+
+      <h3 class="q-stem">${q.stem}</h3>
+
+      ${optionsHtml}
+      ${expHtml}
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); padding-top: var(--space-sm); border-top: 1px solid var(--outline-variant);">
+        <button type="button" class="btn btn-ghost" ${appState.currentQIdx === 0 ? `disabled` : ``} onclick="goToQuestionIndex(${appState.currentQIdx - 1})">
+          <span>Önceki Soru</span>
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="selectUnitAndViewLogic('${q.unitId}')">
+          <span>Konu Mantığını Aç</span>
+        </button>
+        <button type="button" class="btn btn-primary" ${appState.currentQIdx >= filteredQuestions.length - 1 ? `disabled` : ``} onclick="goToQuestionIndex(${appState.currentQIdx + 1})">
+          <span>Sonraki Soru</span>
+        </button>
+      </div>
+    </article>
+  `;
+
+  // Paleti güncelle
+  if (palGrid) {
+    let pHtml = ``;
+    let answeredInFilter = 0;
+    filteredQuestions.forEach((item, idx) => {
+      const a = appState.answers[item.id];
+      if (a !== undefined) answeredInFilter += 1;
+      let pCls = `pal-dot`;
+      if (idx === appState.currentQIdx) pCls += ` current`;
+      if (a !== undefined) {
+        if (appState.quizMode === `exam` && !appState.mockSubmitted) {
+          pCls += ` done-pending`;
+        } else {
+          pCls += (a === item.correct ? ` done-ok` : ` done-err`);
+        }
+      }
+      pHtml += `<button type="button" class="${pCls}" onclick="goToQuestionIndex(${idx})" aria-label="Soru ${idx + 1}">${idx + 1}</button>`;
+    });
+    palGrid.innerHTML = pHtml;
+    if (palCount) palCount.textContent = `${answeredInFilter} / ${filteredQuestions.length}`;
+    if (palFill) palFill.style.width = `${Math.round((answeredInFilter / filteredQuestions.length) * 100)}%`;
+  }
+}
+
+function resetQuizFilters() {
+  appState.filterUnit = `all`;
+  appState.filterType = `all`;
+  appState.filterStatus = `all`;
+  appState.currentQIdx = 0;
+  const fu = document.getElementById(`filter-unit`);
+  const ft = document.getElementById(`filter-type`);
+  const fs = document.getElementById(`filter-status`);
+  if (fu) fu.value = `all`;
+  if (ft) ft.value = `all`;
+  if (fs) fs.value = `all`;
+  recomputeFilteredQuestions();
+  persistState();
+  renderQuizArea();
+}
+
+function selectUnitAndViewLogic(unitId) {
+  appState.activeUnitId = unitId;
+  switchMainView(`logic`, true);
+  renderUnitSidebar();
+  renderUnitDetail();
+  persistState();
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>
